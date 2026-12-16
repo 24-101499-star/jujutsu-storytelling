@@ -1,20 +1,3 @@
-/* ==========================================================================
-   YOU ARE CURSED — data.js
-   Every piece of content lives here as plain data. Both pages read it.
-
-   CANON RULE: names, techniques, shikigami, domains, places and events are
-   taken from Gege Akutami's Jujutsu Kaisen. No invented stats, powers,
-   relationships or quotes. Descriptions are written in our own words.
-   Anything that spoils later arcs sits in `classified` and is redacted on the
-   character page until the visitor chooses to reveal it.
-
-   - SHOW         series facts for the home page
-   - CHARACTERS   the required JavaScript array of character objects
-   - SCENE_IMAGES artwork used by the scenes (user-provided official visuals)
-   - LOCATIONS    hotspots of the image map (story locations in Japan)
-   - CURSED_OBJECTS pool for the random "sealed box" draw
-   - SHIKIGAMI / TECHNIQUES / DOMAINS  content for the interactive scenes
-   ========================================================================== */
 (function () {
   'use strict';
 
@@ -40,12 +23,7 @@
       'Instead of being executed on the spot, he is sent to Tokyo Jujutsu High, where curses are fought with curses.',
   };
 
-  /* --------------------------------------------------------------------------
-     CHARACTERS — the required array of character objects.
-     id       key saved to localStorage, read by character.html
-     image    portrait (drop official artwork you choose into the slot)
-     theme    colours + the background effect used on character.html
-     ------------------------------------------------------------------------ */
+
   const CHARACTERS = [
     {
       id: 'yuji', name: 'Yuji Itadori', nameJP: '虎杖 悠仁', glyph: '虎',
@@ -365,11 +343,7 @@
     {"id": "hanami", "name": "Hanami", "nameJP": "花御", "glyph": "花", "epithet": "Special Grade cursed spirit", "group": "Curses", "image": "assets/images/characters/hanami", "theme": {"key": "energy", "primary": "#a7d46c", "secondary": "#f5e9d8", "ink": "#08090d"}, "grade": "Special Grade cursed spirit", "affiliation": "Curses", "birthday": "—", "voice": {"jp": "Atsuko Tanaka", "en": "Marie Westbrook"}, "technique": "Disaster Plants", "bio": "A disaster curse born from humanity’s fear of forests, wielding plant-based cursed techniques.", "role": "A disaster curse born from humanity’s fear of forests, wielding plant-based cursed techniques.", "abilities": [{"name": "Disaster Plants", "jp": "花", "text": "A disaster curse born from humanity’s fear of forests, wielding plant-based cursed techniques."}], "signature": {"label": "Signature technique", "name": "Disaster Plants", "jp": "花"}, "relations": [{"id": "jogo", "note": "Connected character."}], "classified": ["Explore the character’s appearances in the series."]},
   ];
 
-  /* --------------------------------------------------------------------------
-     ARCS — each official key visual supplied by the site owner is the window
-     of its arc, and lists that arc's episodes (titles and Japanese air dates
-     from the series' episode list). `poster` = key in YAC_ART.scenes.
-     ------------------------------------------------------------------------ */
+
   const ARCS = [
     {
       id: 'cursed-womb', poster: 'banner', season: 'Season 1', jp: '呪胎戴天編', name: 'The Cursed Womb', range: 'Episodes 1 – 5', aired: 'Oct 2020',
@@ -415,11 +389,7 @@
     },
   ];
 
-  /* --------------------------------------------------------------------------
-     SCENE_IMAGES — official key visuals provided by the site owner.
-     Each entry: path without extension; the code loads <path>.webp and, on
-     small screens, <path>-sm.webp.  `focus` = point of interest in 0..1 UV.
-     ------------------------------------------------------------------------ */
+
   const SCENE_IMAGES = {
     shibuya: { src: 'assets/images/shibuya/shibuya-incident-sukuna', w: 1500, h: 2120, label: '渋谷事変 key visual (宿儺 ver.)', vanish: [0.5, 0.50] },
     energy: { src: 'assets/images/backgrounds/vengeful-cursed-womb', w: 1500, h: 2107, label: '幼魚と逆罰編 key visual' },
@@ -427,11 +397,7 @@
     domain: { src: 'assets/images/backgrounds/hidden-inventory', w: 1500, h: 2121, label: '懐玉・玉折 key visual' },
   };
 
-  /* --------------------------------------------------------------------------
-     LOCATIONS — image map hotspots. Coordinates are in the natural pixel space
-     of assets/maps/japan-mission-map.webp (1600 × 1000) and are generated from
-     real longitude/latitude (Natural Earth, public domain). See maps/README.
-     ------------------------------------------------------------------------ */
+
   const LOCATIONS = [
     { id: 'sendai', name: 'Sugisawa Municipal High School No. 3', place: 'Sendai, Miyagi', kanji: '仙台', lonlat: [140.8694, 38.2682],
       text: 'Yuji’s school. Its Occult Club breaks the seal on Sukuna’s finger, and the story begins.', arc: 'Cursed Womb' },
@@ -447,7 +413,7 @@
       text: '2006. Gojo and Geto escort Riko Amanai to the beach, a few days of sunlight before everything changes.', arc: 'Hidden Inventory' },
   ];
 
-  /* CURSED_OBJECTS — canonical cursed objects and tools (random element) */
+
   const CURSED_OBJECTS = [
     { name: 'Sukuna’s Finger', jp: '両面宿儺の指', grade: 'Special Grade cursed object', text: 'One of twenty. Indestructible, sealed, and hungry: each one eaten gives the King of Curses back a piece of his power.' },
     { name: 'Prison Realm', jp: '獄門疆', grade: 'Special Grade cursed object', text: 'A living barrier made from the remains of the monk Genshin. It can seal anything, even the strongest.' },
@@ -459,14 +425,14 @@
     { name: 'Dragon-Bone', jp: '龍骨', grade: 'Special Grade cursed tool', text: 'A sword that stores the impact it receives and releases it on the next strike.' },
   ];
 
-  /* LOW_GRADE — the random apparitions that roam the page (canonical curse grades) */
+
   const APPARITIONS = [
     { glyph: '蠅', name: 'Fly Head', jp: '蠅頭', grade: 'Grade 4', text: 'The weakest kind of curse, swarming wherever people gather.' },
     { glyph: '呪', name: 'Cursed Spirit', jp: '呪霊', grade: 'Grade 3', text: 'Born from the fear that collects in crowded places.' },
     { glyph: '残', name: 'Residuals', jp: '残穢', grade: 'Trace', text: 'Leftover cursed energy: the trail sorcerers follow.' },
   ];
 
-  /* SHIKIGAMI — Ten Shadows (Megumi) */
+
   const SHIKIGAMI = [
     { id: 'dogs', name: 'Divine Dogs', jp: '玉犬', text: 'A pair of wolf-dogs for tracking and attack. His first shikigami.' },
     { id: 'nue', name: 'Nue', jp: '鵺', text: 'A winged shikigami that flies and strikes with electricity.' },
@@ -480,7 +446,7 @@
     { id: 'mahoraga', name: 'Divine General Mahoraga', jp: '魔虚羅', text: 'The strongest of the ten, never tamed. The wheel above its head turns as it adapts to any phenomenon.' },
   ];
 
-  /* DOMAINS — used by the climax */
+
   const DOMAINS = {
     void: { owner: 'gojo', name: 'Unlimited Void', jp: '無量空処', hand: 'Close the barrier',
       text: 'Inside Gojo’s domain the target receives infinite information: every perception, without end, at once. Unable to process any of it, they can do nothing.' },

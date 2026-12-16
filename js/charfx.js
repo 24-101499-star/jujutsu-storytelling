@@ -1,16 +1,3 @@
-/* ==========================================================================
-   YOU ARE CURSED — charfx.js
-   The living background of character.html. Every character gets an
-   atmosphere built from their technique, rendered as abstract light,
-   lines and particles (no character or prop artwork is drawn):
-     impact  Yuji     shockwaves and sparks     infinity Gojo   rings that never close
-     shadow  Megumi   ink tendrils              nail     Nobara falling nails, ripples
-     cleave  Sukuna   slashes                   copy     Yuta   mirrored energy
-     tool    Maki     speed lines               speech   Toge   sound waves
-     ratio   Nanami   the 7:3 line              soul     Mahito shifting outlines
-     spirits Geto     a spiral of spirits       corpse   Panda  three pulsing cores
-     blood   Choso    converging blood
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = window.YAC;

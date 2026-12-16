@@ -1,0 +1,113 @@
+:is(#episodes,#sorcerers) {display:block;height:100vh;padding:0;isolation:isolate;touch-action:pan-y pinch-zoom;color:var(--paper)}
+:is(#episodes,#sorcerers)::before {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#06060a88,transparent 22%,transparent 61%,#09080eac 75%,#09080e 100%),linear-gradient(90deg,#09080ebf,transparent 18%,transparent 82%,#09080ebf)}
+:is(#episodes,#sorcerers) button {background:none;border:0;padding:0}
+.vault-head,.vault-caption,.vault-index,.vault-arrow,.vault-hint,.vault-flat {position:absolute}
+.vault-head {top:calc(var(--top) + 3.8vh);left:var(--gutter);right:var(--gutter);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.vault-head h2,.vault-head div,.vault-caption p,.vault-index button,.vault-hint,.vault-bar,.vault-date {font:12px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.14em;margin:0}
+.vault-head h2 span {font-size:24px;margin-right:12px;color:#ff425b;vertical-align:middle}
+.vault-head b {font:400 36px/1 var(--f-display);vertical-align:middle}
+.vault-caption {width:94%;left:3%;top:73%;text-align:center;pointer-events:none}
+.vault-caption p {color:#f1c4bf;letter-spacing:.22em;font-size:11px}
+:is(#episodes,#sorcerers) :is(#openArc,#openCharacter) {pointer-events:auto;font:400 min(4.6vw,6vh)/1.19 var(--f-display);text-transform:uppercase;margin:8px 0 0;max-width:100%;text-wrap:balance}
+:is(#openArc,#openCharacter) span+span {font:400 .63em/1 var(--f-mono);vertical-align:middle;color:#ff405b}
+:is(#episodes,#sorcerers) :is(#openArc,#openCharacter):hover {color:white}
+.vault-index {bottom:7.8%;left:50%;transform:translateX(-50%);display:flex;list-style:none;gap:5px;margin:0;padding:0}
+:is(#episodes,#sorcerers) .vault-index button {color:#c7bec0;border-bottom:2px solid #ffffff38;letter-spacing:.03em;width:clamp(35px,3.4vw,55px);height:39px;transition:background .22s}
+:is(#episodes,#sorcerers) .vault-index button[aria-current=true] {background:#c71433;border-color:#ff546b;color:white}
+:is(#episodes,#sorcerers) .vault-index button:is(:hover,:focus-visible) {border-color:#ff4863;background:#ae1839}
+.vault-hint {bottom:4%;right:var(--gutter);color:#bcafb3;font-size:10px}
+:is(#episodes,#sorcerers) .vault-arrow {top:43.5%;transform:translateY(-50%);width:clamp(44px,4.2vw,68px);aspect-ratio:1;border:1px solid #fff5e978;background:#0b0a10c7;border-radius:50%;font:25px/1 var(--f-mono);transition:background .2s}
+.vault-arrow.prev {left:var(--gutter)}
+.vault-arrow.next {right:var(--gutter)}
+:is(#episodes,#sorcerers) .vault-arrow:hover {background:#c81739}
+.vault-flat {display:none}
+.no-webgl .vault-flat {display:block;left:50%;top:43.5%;transform:translate(-50%,-50%);width:min(60vw,38vh)}
+.no-webgl .vault-flat img {box-shadow:0 0 100px #c0163377}
+.no-webgl :is(#episodes,#sorcerers) {background:#09080e}
+
+.reading-arc {overflow:hidden;scrollbar-gutter:stable}
+.reading-arc .cursor {visibility:hidden}
+#arcDialog {inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0 var(--gutter);border:0;background:radial-gradient(ellipse at 27% 48%,#5315287a,transparent 55%),#0c0b11;color:var(--paper);cursor:auto;overflow:hidden;overscroll-behavior:contain}
+#arcDialog::backdrop {background:#07070d}
+#arcDialog button {cursor:pointer}
+.vault-bar {display:flex;align-items:center;gap:8px;height:clamp(58px,10dvh,90px);border-bottom:1px solid #ffffff35}
+.vault-bar>span {margin-right:auto}
+#arcDialog .vault-bar button {border:1px solid #ffffff50;min-width:44px;height:40px;font-size:20px}
+#arcDialog .vault-bar #closeArc {font-size:12px;text-transform:uppercase;padding:0 16px}
+#arcDialog .vault-bar button:hover {background:var(--seal)}
+.vault-spread {height:calc(100% - clamp(58px,10dvh,90px));display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:4vh 3vw;overflow:auto}
+#arcDialog .vault-print {position:relative;justify-self:center;max-width:100%;width:max-content;cursor:zoom-in;overflow:hidden;touch-action:pan-y}
+.vault-print img {max-height:80dvh;object-fit:contain;width:auto;transform-origin:var(--mx,50%) var(--my,50%);transition:transform .32s var(--ease-out);pointer-events:none}
+#arcDialog .vault-print[aria-pressed=true] {cursor:zoom-out;touch-action:none}
+.vault-print[aria-pressed=true] img {transform:scale(2.3)}
+.vault-print span {position:absolute;bottom:8px;right:8px;background:#0a080be6;font:24px/36px var(--f-mono);width:36px;color:white}
+#arcPanel {max-height:78dvh;overflow:auto;scrollbar-width:thin;padding:10px 2vw 10px 0;overscroll-behavior:contain}
+.vault-date {color:#ff667b;font-size:11px}
+#fileName {font:400 clamp(38px,4.6vw,85px)/1.04 var(--f-display);text-transform:uppercase;text-wrap:balance;margin:18px 0}
+.vault-jp {font-size:clamp(18px,2vw,32px);margin:0 0 16px;color:#ebbdab}
+#arcPanel .eplist b {color:#ff7286}
+#arcPanel time {color:#aba4ac}
+@media(max-width:1060px){
+  .vault-hint {display:none}
+  .vault-index {bottom:10%}
+  .vault-caption {top:72%}
+  :is(#episodes,#sorcerers) :is(#openArc,#openCharacter) {font-size:min(4.35vw,5vh)}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .vault-head {top:calc(var(--top) + 2vh)}
+  .vault-head h2 span {font-size:18px}
+  .vault-head b {font-size:26px}
+  .vault-caption {top:66%}
+  :is(#episodes,#sorcerers) :is(#openArc,#openCharacter) {font-size:min(7.4vw,4vh)}
+  .vault-caption p {font-size:10px}
+  .vault-index {bottom:12.5%}
+  :is(#episodes,#sorcerers) .vault-arrow {top:42%;width:40px;font-size:20px}
+  .vault-arrow.prev {left:6px}
+  .vault-arrow.next {right:6px}
+  .no-webgl .vault-flat {top:42%;width:min(58vw,30vh)}
+  .vault-spread {display:flex;flex-direction:column;gap:3vh;padding:3vh 0 8vh}
+  .vault-print {flex-shrink:0}
+  .vault-print img {max-height:49dvh}
+  #arcPanel {max-height:none;overflow:visible;padding:0;width:100%}
+  .vault-bar {font-size:11px}
+  #arcPanel .eplist li {grid-template-columns:22px 1fr auto;gap:5px;font-size:12px}
+  #arcPanel time {font-size:9px}
+}
+@media(max-height:650px){
+  .vault-hint {display:none}
+  .vault-index {bottom:9%}
+  .vault-caption {top:71%}
+  :is(#episodes,#sorcerers) :is(#openArc,#openCharacter) {font-size:min(4vw,4.5vh)}
+  .vault-head {top:var(--top)}
+  .vault-head b {font-size:20px}
+}
+@media(max-height:520px){
+  .vault-head,.vault-index {display:none}
+  .vault-caption {top:68%}
+  :is(#episodes,#sorcerers) :is(#openArc,#openCharacter) {margin-top:3px;font-size:5vh}
+  .vault-bar {height:48px}
+  #arcPanel,.vault-print img {max-height:70dvh}
+  .vault-spread {height:calc(100% - 48px)}
+}
+@media(prefers-reduced-motion:reduce){.vault-print img,:is(#episodes,#sorcerers) .vault-arrow,:is(#episodes,#sorcerers) .vault-index button {transition:none}}
+.is-frozen:is([data-scene="episodes"],[data-scene="sorcerers"]) body::after {content:'INK VISION';white-space:nowrap;background:#130b15ce;pointer-events:none}
+@media(max-width:760px) {
+  .is-frozen:is([data-scene="episodes"],[data-scene="sorcerers"]) body::after {font-size:9px;letter-spacing:.12em;top:calc(var(--top) + 6px)}
+}
+@media(max-height:650px) and (orientation:portrait) {
+  .vault-caption {top:66%}
+  :is(#episodes,#sorcerers) :is(#openArc,#openCharacter) {font-size:min(6vw,3.7vh);margin-top:5px}
+  .vault-index {bottom:12%}
+}
+@media(max-width:1060px) and (orientation:landscape) {
+  .vault-index {bottom:9.5%}
+}
+@media(max-width:760px){
+  .is-frozen :is(#episodes,#sorcerers) .vault-head h2 {font-size:0}
+  .is-frozen :is(#episodes,#sorcerers) .vault-head h2 span {font-size:20px}
+  .vault-caption p {display:table;margin:0 auto;background:#09080ee6;padding:3px 6px}
+  .is-frozen:is([data-scene="episodes"],[data-scene="sorcerers"]) body::after {top:calc(var(--top) + 2vh);padding:4px 9px}
+}
+@media(max-height:520px){
+  .is-frozen:is([data-scene="episodes"],[data-scene="sorcerers"]) body::after {display:none}
+}

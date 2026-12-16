@@ -1,44 +1,22 @@
-/* ==========================================================================
-   YOU ARE CURSED — world.js  (Three.js)
-   One continuous 3D world, filmed by one camera on one path. Scrolling moves
-   the camera along the path: there are no cuts between chapters.
-
-   The thread: a line of cursed-energy residue (残穢) that runs through the
-   whole journey. Sorcerers track residuals; here, the visitor does too.
-
-     Shibuya ─ a city built from light and type: dark blocks with lit windows,
-               neon words, a wet street that reflects them, a scramble
-               crossing, rain that can stop in mid-air
-     帳       ─ the Curtain pours down over the crossing (a dark dome)
-     呪力     ─ the world dims; only the light around the pointer remains
-     高専     ─ the path climbs out of the city into a cold dawn
-     arcs     ─ the official key visuals hang in the air along the thread,
-               one window per story arc
-     領域     ─ a sphere that becomes Unlimited Void or Malevolent Shrine
-     finale   ─ the camera pulls back and the whole thread is visible
-
-   Everything is original geometry, light and typography; the only artwork
-   used is the key visuals supplied by the site owner, shown as themselves.
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = window.YAC;
   const { env, perf, clamp, lerp } = YAC;
 
-  /* ------------------------------------------------------------------ GLSL */
-  const NOISE = /* glsl */`
+
+  const NOISE =  `
     float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
     float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
       return mix(mix(hash12(i), hash12(i+vec2(1,0)), u.x), mix(hash12(i+vec2(0,1)), hash12(i+vec2(1,1)), u.x), u.y); }
     float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ v += a * vnoise(p); p = p * 2.03 + 17.1; a *= 0.5; } return v; }
   `;
-  const FOG = /* glsl */`
+  const FOG =  `
     uniform vec3 uFogColor; uniform float uFogDensity;
     vec3 applyFog(vec3 col, float depth){ float f = 1.0 - exp(-uFogDensity * uFogDensity * depth * depth); return mix(col, uFogColor, clamp(f, 0.0, 1.0)); }
   `;
 
   const SKY_VERT = `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-  const SKY_FRAG = /* glsl */`
+  const SKY_FRAG =  `
     varying vec3 vDir; uniform vec3 uTop, uHorizon, uInk; uniform float uTime, uInkAmt;
     ${NOISE}
     void main(){
@@ -51,7 +29,7 @@
     }`;
 
   const GROUND_VERT = `varying vec3 vW; varying float vD; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vec4 mv = viewMatrix * w; vD = -mv.z; gl_Position = projectionMatrix * mv; }`;
-  const GROUND_FRAG = /* glsl */`
+  const GROUND_FRAG =  `
     varying vec3 vW; varying float vD;
     uniform float uTime, uRain, uWet, uCross;
     ${NOISE}
@@ -80,7 +58,7 @@
       gl_FragColor = vec4(col, mix(1.0, 0.62, uWet));
     }`;
 
-  const CITY_VERT = /* glsl */`
+  const CITY_VERT =  `
     varying vec3 vW; varying vec3 vN; varying float vD; varying vec3 vTint; varying float vSeed;
     void main(){
       vec4 w = vec4(position, 1.0);
@@ -100,7 +78,7 @@
       vec4 mv = viewMatrix * w; vD = -mv.z;
       gl_Position = projectionMatrix * mv;
     }`;
-  const CITY_FRAG = /* glsl */`
+  const CITY_FRAG =  `
     varying vec3 vW; varying vec3 vN; varying float vD; varying vec3 vTint; varying float vSeed;
     uniform float uTime, uMirror, uLights;
     ${NOISE}
@@ -123,7 +101,7 @@
       col = applyFog(col, vD);
       gl_FragColor = vec4(col, 1.0);
     }`;
-  const MOTE_VERT = /* glsl */`
+  const MOTE_VERT =  `
     attribute vec4 aSeed; uniform float uTime, uSize; uniform vec3 uCam; varying float vA;
     void main(){
       vec3 box = vec3(30.0, 16.0, 34.0);
@@ -136,7 +114,7 @@
     }`;
   const MOTE_FRAG = `uniform vec3 uColor; uniform float uOpacity; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d); gl_FragColor = vec4(uColor * a * vA * uOpacity, a * vA * uOpacity); }`;
 
-  const RAIN_VERT = /* glsl */`
+  const RAIN_VERT =  `
     attribute vec4 aSeed; attribute float aEnd;
     uniform float uTime, uLen, uWind; uniform vec3 uCam;
     varying float vA;
@@ -153,12 +131,12 @@
     }`;
   const RAIN_FRAG = `uniform vec3 uColor; uniform float uOpacity; varying float vA; void main(){ gl_FragColor = vec4(uColor, vA * uOpacity); }`;
 
-  // the residue thread: flowing pulses, colour shifts from purple to cursed red
-  const THREAD_VERT = /* glsl */`
+
+  const THREAD_VERT =  `
     varying vec2 vUv; varying float vD; varying vec3 vN; varying vec3 vV;
     uniform float uSwell;
     void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position + normal * uSwell, 1.0); vD = -mv.z; vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`;
-  const THREAD_FRAG = /* glsl */`
+  const THREAD_FRAG =  `
     varying vec2 vUv; varying float vD; varying vec3 vN; varying vec3 vV;
     uniform float uTime, uReveal, uLead, uIntensity, uDanger, uHalo, uDistFade;
     uniform vec3 uColA, uColB;
@@ -178,7 +156,7 @@
     }`;
 
   const DOME_VERT = `varying vec3 vP; varying vec3 vN; void main(){ vP = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-  const DOME_FRAG = /* glsl */`
+  const DOME_FRAG =  `
     varying vec3 vP; varying vec3 vN; uniform float uCurtain, uTime, uR;
     ${NOISE}
     void main(){
@@ -194,7 +172,7 @@
     }`;
 
   const DOMAIN_VERT = `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-  const DOMAIN_FRAG = /* glsl */`
+  const DOMAIN_FRAG =  `
     varying vec3 vDir; uniform float uVoid, uShrine, uIdle, uTime, uOpacity;
     ${NOISE}
     void main(){
@@ -219,7 +197,7 @@
     }`;
 
   const POST_VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
-  const POST_FRAG = /* glsl */`
+  const POST_FRAG =  `
     precision highp float;
     varying vec2 vUv;
     uniform sampler2D uTex;
@@ -290,9 +268,9 @@
       gl_FragColor = vec4(col, 1.0);
     }`;
 
-  /* ----------------------------------------------------------------- Path */
-  // Camera path through the whole journey (x, y, z). Named stops are used by
-  // scenes.js to map each chapter's scroll range onto the path.
+
+
+
   const STOPS = [
     ['heroStart', [0, 14, 40]],
     ['hero', [0, 7, 24]],
@@ -314,11 +292,11 @@
   ];
 
   const rig = {
-    // camera
+
     u: 0, look: 0.014, sway: 1, roll: 0, fov: 55,
-    // look-at bias toward a point (e.g. a poster)
+
     focusX: 0, focusY: 0, focusZ: 0, focusAmt: 0,
-    // atmosphere
+
     sky: [0.012, 0.014, 0.03], horizon: [0.03, 0.03, 0.05], skyInk: [0.12, 0.08, 0.2], skyInkAmt: 0.4,
     fog: [0.02, 0.02, 0.035], fogDensity: 0.03, exposure: 1, saturation: 1,
     city: 1, signs: 1, cross: 1, wet: 1,
@@ -326,7 +304,7 @@
     thread: 1, threadDanger: 0, threadLead: 0.025, threadReveal: 0, threadSwell: 0, motes: 0, moteColor: [0.62, 0.5, 0.9],
     curtain: 0, reveal: 0, freeze: 0,
     domain: 0, void: 0, shrine: 0,
-    // post
+
     rgb: 0.15, glitch: 0, flash: 0, smash: 0, slash: 0, vignette: 0.6, grain: 0.05, shake: 0,
   };
 
@@ -341,7 +319,7 @@
   let fogU;
   const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), tmpF = new THREE.Vector3();
 
-  /* -------------------------------------------------------------- Helpers */
+
   const C = (arr) => new THREE.Color(arr[0], arr[1], arr[2]);
   function canvasTexture(draw, w, h) {
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
@@ -350,7 +328,7 @@
     t.anisotropy = 4;
     return t;
   }
-  // A plane of text in the world (vertical = Japanese written top to bottom)
+
   function textPlane(text, { font = '"Yuji Syuku", serif', size = 200, color = '#E8E3DA', glow = null, vertical = false, height = 10, opacity = 1, stroke = false } = {}) {
     const chars = Array.from(text);
     const pad = size * 0.35;
@@ -370,11 +348,11 @@
     return mesh;
   }
 
-  /* --------------------------------------------------------------- Build */
+
   function buildPath() {
     const pts = STOPS.map((s) => new THREE.Vector3(s[1][0], s[1][1], s[1][2]));
     path = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
-    // u (arc-length 0..1) of each named stop
+
     const samples = 3000;
     const sampled = [];
     for (let i = 0; i <= samples; i++) sampled.push(path.getPointAt(i / samples));
@@ -383,7 +361,7 @@
       sampled.forEach((p, i) => { const d = p.distanceToSquared(pts[k]); if (d < bd) { bd = d; best = i; } });
       state.stopsU[name] = best / samples;
     });
-    // the thread runs beside the camera path: below-right, weaving
+
     const tpts = [];
     state.threadEnd = state.stopsU.domainDeep || 1;
     for (let i = 0; i <= 600; i++) {
@@ -437,7 +415,7 @@
       city.setColorAt(i, new THREE.Color(tint, tint, tint * 1.05)); cityMirror.setColorAt(i, new THREE.Color(tint, tint, tint * 1.1));
       i++;
     };
-    // avenue walls on both sides, then the four corners of the crossing
+
     for (let z = 16; z > -30; z -= 7 + Math.random() * 3) {
       const wl = 6 + Math.random() * 3, wr = 6 + Math.random() * 3;
       put(-7.6 - wl / 2, z, wl, 6.5, 10 + Math.random() * 26);
@@ -446,10 +424,10 @@
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
       for (let k = 0; k < 8; k++) put(sx * (16 + Math.random() * 14), -48 + sz * (16 + Math.random() * 16), 7 + Math.random() * 6, 7 + Math.random() * 6, 14 + Math.random() * 40);
     });
-    // far skyline for depth
+
     while (i < count) {
       const side=Math.random()<.5?-1:1;
-      // Keep the stairway and the poster walk clear of random towers.
+
       put(side*(25+Math.random()*85), -60-Math.random()*120, 8+Math.random()*10, 8+Math.random()*10, 20+Math.random()*70);
     }
     city.count = cityMirror.count = i;
@@ -458,7 +436,7 @@
     if (perf.tier > 0) scene.add(cityMirror);
   }
 
-  // The approach to Jujutsu High: a stair climbing into the fog, passing under gates
+
   function buildApproach() {
     const u0 = state.stopsU.rise, u1 = state.stopsU.arcsIn;
     const steps = 46, gates = 7;
@@ -503,7 +481,7 @@
     scene.add(moteMesh);
   }
 
-  // Neon words: original signage made of type (no real brands)
+
   const SIGNS = [
     ['渋谷', [-7.2, 9, 2], 'v', '#E8E3DA', 3.8], ['SHIBUYA', [7.3, 12, -6], 'v', '#9b82cf', 1.4], ['営業中', [-7.3, 5, -12], 'v', '#E21B35', 1.6],
     ['出口 EXIT', [7.2, 4.5, -18], 'h', '#cfe0ff', 1.1], ['10.31', [-7.2, 14, -24], 'h', '#E8E3DA', 2.2], ['HALLOWEEN', [7.1, 9, -28], 'v', '#E21B35', 1.2],
@@ -520,7 +498,7 @@
       plane.material.blending = THREE.AdditiveBlending;
       plane.renderOrder = 6;
       scene.add(plane);
-      // reflection in the wet street
+
       const mir = plane.clone(); mir.material = plane.material.clone(); mir.material.opacity = 0.28;
       mir.position.y = -pos[1]; mir.scale.y = -1; mir.renderOrder = 3;
       scene.add(mir);
@@ -587,7 +565,7 @@
     state.curtainKanji = kanji;
   }
 
-  // Large words that mark each chapter of the thread
+
   function buildChapterType() {
     const add = (text, opts, pos, rotY = 0) => { const m = textPlane(text, opts); m.position.set(pos[0], pos[1], pos[2]); m.rotation.y = rotY; m.material.blending = THREE.AdditiveBlending; m.renderOrder = 6; scene.add(m); return m; };
     state.chapterType = {
@@ -609,14 +587,14 @@
     domainSphere.position.set(0, 6, -378);
     domainSphere.renderOrder = 4;
     scene.add(domainSphere);
-    // the unstable core
+
     const core = new THREE.Mesh(new THREE.SphereGeometry(0.7, 24, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color('#E8E3DA'), transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending }));
     core.position.set(0, 6, -384);
     scene.add(core);
     state.core = core;
   }
 
-  /* Posters: one window per story arc, hung along the thread */
+
   function arcPanelTexture(arc) {
     return canvasTexture((ctx, w, h) => {
       const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#151515'); g.addColorStop(1, '#080808');
@@ -662,7 +640,7 @@
         }
         ctx.stroke();
       }
-      // Broken concentric brush marks.
+
       for(let i=0;i<70;i++){
         ctx.globalAlpha=.14+(i%5)*.04;ctx.lineWidth=i%3+1;
         const a=i*2.399;
@@ -671,8 +649,8 @@
     },1024,1024);
   }
 
-  // Both rows are in the same world as the shrine. The traveller turns toward
-  // alternate walls as the camera approaches each fixed print.
+
+
   const stride=14;
   function buildArcs() {
     gallery.camera=camera;
@@ -768,7 +746,7 @@
       img.src=src;
     });
   }
-  // Each character print uses the existing transparent portrait, local type and palette.
+
   const people = { scene:null, camera:null, position:0, target:0, top:2, items:[] };
   function portraitTexture(c,img) {
     return canvasTexture((ctx,w,h)=>{
@@ -906,7 +884,7 @@
       p.art.material.color.setScalar(brightness);
       p.frame.material.color.setRGB(brightness,brightness*.92,brightness*.79);
     });
-    // The same viewport follows the section into and out of its pin.
+
     const start=Math.max(0,Math.round((1-rect.bottom/innerHeight)*rt.height));
     const end=Math.min(rt.height,Math.round((1-top)*rt.height));
     rt.scissor.set(0,start,rt.width,Math.max(0,end-start));
@@ -917,10 +895,10 @@
     return true;
   }
 
-  /* ---------------------------------------------------------------- Init */
+
   async function init(canvas) {
     if (!env.webgl || !window.THREE) return false;
-    // colours in this file are written as display (sRGB) values and pass through untouched
+
     THREE.ColorManagement.enabled = false;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: perf.tier === 2, alpha: false, powerPreference: 'high-performance', stencil: false });
@@ -933,7 +911,7 @@
     camera = new THREE.PerspectiveCamera(rig.fov, window.innerWidth / window.innerHeight, 0.1, 1400);
     scene.fog = new THREE.FogExp2(0x050508, 0.03);
 
-    // text needs the web fonts before it is painted into textures
+
     if (document.fonts && document.fonts.load) {
       await Promise.race([Promise.all([
         document.fonts.load('160px "Yuji Syuku"', '渋谷呪力高専術師式領域展開帳残穢'),
@@ -993,7 +971,7 @@
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // portrait screens: widen the lens so the world still reads
+
     camera.fov = w / h < 0.8 ? 72 : rig.fov;
     camera.updateProjectionMatrix();
     post.uniforms.uRes.value.set(Math.floor(w * dpr), Math.floor(h * dpr));
@@ -1016,25 +994,25 @@
     state.mouse.ty = clamp((e.beta - 45) / 30, -1, 1);
   }
 
-  /* ---------------------------------------------------------------- Frame */
+
   function loop(now) {
     if (!state.ready || document.hidden) return;
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - state.last) / 1000 || 0.016);
     state.last = now;
-    // The opaque opening covers this canvas. Save the GPU for film decoding.
+
     if(document.documentElement.classList.contains('at-entrance'))return;
     const frozen = rig.freeze > 0.5;
     if (!frozen) { state.time += dt; state.threadTime += dt; }
     state.rainTime += dt * rig.rainSpeed;
 
-    // pointer smoothing keeps working while time is stopped
+
     const m = state.mouse, k = 1 - Math.pow(0.002, dt);
     if (env.touch && !YAC.effects.frozen && now - state.lastTouch > 2000) { m.tpx = 0.5 + 0.2 * Math.sin(state.time * 0.45); m.tpy = 0.5 + 0.14 * Math.cos(state.time * 0.33); }
     m.x = lerp(m.x, m.tx, k); m.y = lerp(m.y, m.ty, k);
     m.px = lerp(m.px, m.tpx, k * 1.5); m.py = lerp(m.py, m.tpy, k * 1.5);
 
-    // camera follows the scroll position along the path, with damping
+
     const target = clamp(rig.u, 0, 1);
     state.camU = frozen ? state.camU : lerp(state.camU, target, 1 - Math.pow(0.02, dt));
     const u = state.camU;
@@ -1056,7 +1034,7 @@
 
     const arcBox=gallery.section.getBoundingClientRect();
     const walking=walkCamera(dt,arcBox);
-    // atmosphere
+
     scene.fog.color.setRGB(rig.fog[0], rig.fog[1], rig.fog[2]);
     scene.fog.density = rig.fogDensity;
     renderer.setClearColor(scene.fog.color, 1);
@@ -1071,7 +1049,7 @@
     cityMat.uniforms.uLights.value = mirrorMat.uniforms.uLights.value = clamp(rig.city, 0, 1);
     cityMirror.visible = rig.wet > 0.1;
 
-    // neon flicker (stops with time)
+
     state.signs.forEach((s, i) => {
       let o = rig.signs;
       if (s.flick && !frozen) o *= 0.75 + 0.25 * Math.sin(state.time * (7 + i) + s.phase) * (Math.random() < 0.03 ? 0 : 1);
@@ -1079,7 +1057,7 @@
       s.plane.visible = s.mir.visible = o > 0.01;
     });
 
-    // rain around the camera
+
     const ru = rainMesh.material.uniforms;
     ru.uTime.value = state.rainTime; ru.uOpacity.value = rig.rain; ru.uLen.value = rig.rainLen; ru.uWind.value = rig.wind + m.x * 0.04;
     ru.uCam.value.copy(camera.position);
@@ -1089,7 +1067,7 @@
     mu.uColor.value.setRGB(rig.moteColor[0], rig.moteColor[1], rig.moteColor[2]);
     moteMesh.visible = rig.motes > 0.01;
 
-    // the thread is revealed just ahead of the camera
+
     const reveal = Math.max(rig.threadReveal, u / state.threadEnd);
     const walkMix=walking ? clamp(1-Math.abs(arcBox.top)/innerHeight,0,1) : 0;
     [thread, threadHalo].forEach((t, i) => {
@@ -1101,20 +1079,20 @@
       tu.uIntensity.value = rig.thread; tu.uDanger.value = rig.threadDanger*(1-walkMix);
     });
 
-    // Curtain
+
     const du = dome.material.uniforms;
     du.uCurtain.value = rig.curtain; du.uTime.value = state.time;
     dome.visible = rig.curtain > 0.001;
     state.curtainKanji.material.opacity = clamp((rig.curtain - 0.6) * 2.5, 0, 1) * 0.9;
 
-    // Domain
+
     const dm = domainSphere.material.uniforms;
     dm.uTime.value = state.time; dm.uVoid.value = rig.void; dm.uShrine.value = rig.shrine; dm.uOpacity.value = rig.domain; dm.uIdle.value = 1;
     domainSphere.visible = rig.domain > 0.01;
     state.core.visible = rig.domain > 0.01 && rig.void + rig.shrine < 0.5;
     if (state.core.visible) state.core.scale.setScalar(1 + Math.sin(state.time * 9) * 0.08 + Math.random() * 0.04);
 
-    // post
+
     const p = post.uniforms;
     p.uTime.value = state.time;
     if (!frozen && Math.random() < 0.5) state.glitchSeed = Math.random() * 100;
@@ -1138,7 +1116,7 @@
     renderer.render(postScene, postCam);
   }
 
-  /* ------------------------------------------------------- Public helpers */
+
   function pulse(name) {
     if (!window.gsap) return;
     const rm = env.reducedMotion;

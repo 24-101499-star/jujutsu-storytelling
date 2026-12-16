@@ -1,18 +1,9 @@
-/* ==========================================================================
-   YOU ARE CURSED — effects.js
-   DOM-side effects shared by both pages:
-   - cursed cursor (ring + core + trail), contextual labels
-   - "The world stops for you": hold SPACE (or long-press the HUD button)
-     to freeze time. Frozen, hidden residuals and Sukuna's fingers appear.
-   - DOM glitch (RGB split text, slice jitter) synced with the WebGL post
-   - film grain layer (generated once into a tiny tile)
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = window.YAC;
   const { $, $$, env, clamp } = YAC;
 
-  /* ---------- Grain: a 128px noise tile generated at runtime ---------- */
+
   function initGrain() {
     const layer = $('.grain');
     if (!layer) return;
@@ -29,14 +20,14 @@
     layer.style.backgroundImage = `url(${c.toDataURL()})`;
   }
 
-  /* ---------- Cursor ---------- */
+
   const cursor = { x: innerWidth / 2, y: innerHeight / 2, rx: innerWidth / 2, ry: innerHeight / 2, el: null, ring: null, label: null };
   function initCursor() {
     if (env.touch) return;
     const el = document.createElement('div');
     el.className = 'cursor';
     el.setAttribute('aria-hidden', 'true');
-    // Sukuna's finger, cut from the Season 1 teaser visual supplied by the site owner
+
     el.innerHTML = '<span class="cursor__ring"></span><img class="cursor__finger" src="assets/images/cursor/sukuna-finger-120.png" alt="" width="120" height="120" draggable="false"><span class="cursor__label"></span>';
     document.body.appendChild(el);
     cursor.el = el; cursor.ring = el.querySelector('.cursor__ring'); cursor.label = el.querySelector('.cursor__label');
@@ -58,7 +49,7 @@
       cursor.ry += (cursor.y - cursor.ry) * 0.2;
       el.style.transform = `translate3d(${cursor.x}px, ${cursor.y}px, 0)`;
       cursor.ring.style.transform = `translate3d(${cursor.rx - cursor.x}px, ${cursor.ry - cursor.y}px, 0)`;
-      // the finger leans into the direction of travel
+
       const lean = Math.max(-18, Math.min(18, (cursor.x - cursor.rx) * 0.35));
       el.style.setProperty('--lean', lean.toFixed(1) + 'deg');
       requestAnimationFrame(tick);
@@ -66,7 +57,7 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---------- Time stop ---------- */
+
   const freezeListeners = new Set();
   let frozen = false, freezeHint = false;
   function setFrozen(on, source) {
@@ -93,7 +84,7 @@
     });
     window.addEventListener('keyup', (e) => { if (e.code === 'Space') setFrozen(false, 'key'); });
     window.addEventListener('blur', () => setFrozen(false, 'blur'));
-    // HUD button: press-and-hold on touch, toggle on click for keyboards
+
     $$('[data-freeze-toggle]').forEach((btn) => {
       let held = false, timer;
       btn.addEventListener('pointerdown', (e) => { held = false; timer = setTimeout(() => { held = true; setFrozen(true, 'hold'); }, 160); btn.setPointerCapture && btn.setPointerCapture(e.pointerId); });
@@ -104,7 +95,7 @@
     });
   }
 
-  /* ---------- DOM glitch ---------- */
+
   function glitch(duration = 600, el = document.body) {
     if (env.reducedMotion) return;
     el.classList.add('is-glitching');
@@ -114,12 +105,12 @@
     if (YAC.audio) YAC.audio.sfx('glitch');
   }
 
-  /* Glitch text: data-glitch-text elements get layered RGB copies via CSS */
+
   function prepareGlitchText(root = document) {
     $$('[data-glitch-text]', root).forEach((el) => { if (!el.dataset.text) el.dataset.text = el.textContent.trim(); });
   }
 
-  /* ---------- Magnetic hover for buttons (desktop) ---------- */
+
   function initMagnetic() {
     if (env.touch || env.reducedMotion) return;
     $$('[data-magnetic]').forEach((el) => {

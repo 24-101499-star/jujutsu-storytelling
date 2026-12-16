@@ -1,14 +1,9 @@
-/* ==========================================================================
-   YOU ARE CURSED — main.js (home page boot)
-   Order: loader → world → content from data → interactions → scenes → gate.
-   The visitor must press ENTER before any sound plays.
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = window.YAC;
   const { $, $$, esc, env } = YAC;
 
-  /* ---------- Content rendered from data.js ---------- */
+
   function renderShow() {
     const s = YAC.SHOW;
     $$('[data-show="title"]').forEach((el) => { el.textContent = s.title; });
@@ -23,7 +18,7 @@
     if (list) list.innerHTML = s.seasonList.map((x) => `<li><b>${esc(x.label)}</b><span>${esc(x.arc)}</span><time>${esc(x.years)}</time></li>`).join('') + `<li class="is-next"><b>Next</b><span>${esc(s.upcoming)}</span></li>`;
   }
 
-  // The banner is a fan of the official key visuals; each one is an arc
+
   function renderBanner() {
     let any = false;
     $$('[data-fan]').forEach((img) => {
@@ -41,7 +36,7 @@
     if (n) $$('[data-show="episodes"]').forEach((el) => { el.textContent = n; });
   }
 
-  /* ---------- Merch catalogue + local wishlist ---------- */
+
   function renderMerch() {
     const grid = $('#merchGrid'); if (!grid) return;
     const items = [
@@ -61,7 +56,7 @@
     if (window.gsap && window.ScrollTrigger && !env.reducedMotion) { gsap.fromTo('.merch-card',{y:34,opacity:0},{y:0,opacity:1,duration:.7,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#merchGrid',start:'top 82%'}}); }
   }
 
-  /* ---------- Loader + gate ---------- */
+
   async function boot() {
     const bar = $('#loaderBar'), pct = $('#loaderPct');
     const loader = YAC.createLoader((p) => {
@@ -85,8 +80,7 @@
     YAC.nav.init();
     YAC.interactions.init();
     YAC.techniques.init();
-    YAC.audio.bindControls();
-    try { YAC.audio.setScene('tokyo', 0); YAC.audio.start(); } catch (err) { console.warn(err); }
+    YAC.audio.setScene('tokyo');
     YAC.scenes.init();
 
     await loader.all();
@@ -98,7 +92,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     boot().catch((err) => {
-      // never leave the visitor stuck behind the loader
+
       console.error(err);
       document.documentElement.classList.remove('is-loading', 'gate-open');
       const gate = $('#gate'); if (gate) gate.hidden = true;

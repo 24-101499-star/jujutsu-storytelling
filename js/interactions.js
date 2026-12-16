@@ -1,19 +1,10 @@
-/* ==========================================================================
-   YOU ARE CURSED — interactions.js
-   Gameplay that is not tied to one technique:
-   - Stage helper: DPR-aware canvases that only animate while on screen
-   - Cursed energy field (残穢 residuals): reveal, absorb, drag, channel
-   - Image map: responsive <map>/<area> + dossier panel + highlight layer
-   - Random elements: roaming Fly Heads and the sealed cursed-object box
-   - Sukuna's fingers hidden across both pages + HUD meters
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = window.YAC;
   const { $, $$, clamp, rand, pick, esc, store, KEYS, env, energy } = YAC;
   const sfx = (n, ...a) => YAC.audio && YAC.audio.sfx(n, ...a);
 
-  /* ---------- Stage: a canvas that sizes itself and sleeps off-screen ---------- */
+
   function Stage(canvas, { onFrame, onResize, dprCap = 2 } = {}) {
     const ctx = canvas.getContext('2d');
     const st = { canvas, ctx, w: 0, h: 0, dpr: 1, visible: false, raf: 0, t: 0, last: 0 };
@@ -43,9 +34,7 @@
     return st;
   }
 
-  /* ======================================================================
-     CURSED ENERGY FIELD — residuals hidden in the dark
-     ====================================================================== */
+
   function initEnergyField() {
     const canvas = $('#energyCanvas');
     if (!canvas) return;
@@ -66,7 +55,7 @@
         const { ctx, w, h } = s;
         ctx.clearRect(0, 0, w, h);
         const lightR = env.touch ? 120 : 150;
-        // core ring: where dragged energy is channelled
+
         core.pulse = Math.max(0, core.pulse - dt * 1.5);
         ctx.save();
         ctx.translate(core.x, core.y);
@@ -91,7 +80,7 @@
           }
           if (p.held) held++;
           const ld = Math.hypot(pointer.x - p.x, pointer.y - p.y);
-          // visible near the light, or everywhere while time is frozen
+
           const vis = frozen ? 0.9 : clamp(1 - ld / lightR, 0, 1) + (p.held ? 0.6 : 0);
           if (vis <= 0.01) continue;
           const r = p.size * (p.node ? 2.4 : 1);
@@ -102,13 +91,13 @@
             ctx.beginPath(); ctx.arc(p.x, p.y, r + 5 + Math.sin(s.t * 5 + p.seed * 10) * 2, 0, Math.PI * 2); ctx.stroke();
           }
         }
-        // channel dragged energy into the core
+
         const dCore = Math.hypot(pointer.x - core.x, pointer.y - core.y);
         if (pointer.down && held > 6 && dCore < core.r * 1.4) {
           channelling += dt;
           if (channelling > 0.45) { channelling = 0; channel(held); }
         } else channelling = 0;
-        // pointer light ring
+
         if (pointer.inside && !frozen) {
           ctx.strokeStyle = 'rgba(155,130,207,0.22)';
           ctx.beginPath(); ctx.arc(pointer.x, pointer.y, lightR, 0, Math.PI * 2); ctx.stroke();
@@ -154,30 +143,28 @@
       const p = st.point(e);
       pointer.x = p.x; pointer.y = p.y; pointer.down = true; pointer.inside = true;
       canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
-      // click: absorb residual nodes under the pointer
+
       parts.forEach((q) => { if (q.node && Math.hypot(q.x - p.x, q.y - p.y) < 22) absorb(q); });
     });
     const up = () => { pointer.down = false; };
     canvas.addEventListener('pointerup', up);
     canvas.addEventListener('pointercancel', up);
-    // keyboard: Enter/Space on the canvas channels whatever is nearby
+
     canvas.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); parts.slice(0, 8).forEach(absorb); }
     });
     progress();
   }
 
-  /* ======================================================================
-     IMAGE MAP — story locations (responsive <area> coordinates)
-     ====================================================================== */
+
   function initImageMap() {
     const img = $('#missionMapImg');
     const map = $('#missionMap');
     if (!img || !map) return;
     const layer = $('#missionMapLayer');
     const panel = $('#missionDossier');
-    // Build <area> hotspots, highlight marks and touch-friendly chips from the
-    // generated map data (same projection as the image) + the location text.
+
+
     const MAPD = window.YAC_MAP || { areas: [] };
     map.innerHTML = MAPD.areas.map((a) => {
       const loc = YAC.LOCATIONS.find((l) => l.id === a.id);
@@ -231,14 +218,12 @@
       a.addEventListener('mouseleave', () => { $$('.map-mark', layer).forEach((m) => m.classList.remove('is-hover')); });
       a.addEventListener('focus', () => { $$('.map-mark', layer).forEach((m) => m.classList.toggle('is-hover', m.dataset.id === a.dataset.id)); });
     });
-    // Location chips (accessible duplicates of the hotspots)
+
     $$('[data-location]').forEach((b) => b.addEventListener('click', () => open(b.dataset.location)));
     open('tokyo-high');
   }
 
-  /* ======================================================================
-     RANDOM ELEMENT 1 — Fly Heads (蠅頭) wander in. Exorcise them.
-     ====================================================================== */
+
   function initApparitions() {
     const host = $('#apparitions');
     if (!host) return;
@@ -276,9 +261,7 @@
     YAC.apparitions = { enable() { enabled = true; schedule(); }, disable() { enabled = false; clearTimeout(timer); }, spawn };
   }
 
-  /* ======================================================================
-     RANDOM ELEMENT 2 — the sealed box: draw a canonical cursed object
-     ====================================================================== */
+
   function initSealedBox() {
     const btn = $('#sealedBoxBtn');
     const out = $('#sealedBoxOut');
@@ -305,9 +288,7 @@
     });
   }
 
-  /* ======================================================================
-     SUKUNA'S FINGERS — hidden seals, clearest while time is frozen
-     ====================================================================== */
+
   const TOTAL_FINGERS = 6;
   function foundFingers() { return store.json(KEYS.fingers, []).filter((x) => typeof x === 'string'); }
   function initFingers() {
@@ -337,9 +318,7 @@
     update();
   }
 
-  /* ======================================================================
-     HUD — cursed energy meter + sorcerer grade
-     ====================================================================== */
+
   const GRADES = [
     [0, 'Non-sorcerer', '一般人'], [15, 'Grade 4', '四級'], [35, 'Grade 3', '三級'], [55, 'Grade 2', '二級'],
     [75, 'Grade 1', '一級'], [95, 'Special Grade', '特級'],

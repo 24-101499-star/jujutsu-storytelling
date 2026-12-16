@@ -1,4 +1,3 @@
-/* A single 3D character selector with direct links to profiles. */
 (() => {
   const { $, $$, CHARACTERS:list, world, env, characterArt, nav }=window.YAC;
   function mount(){
@@ -36,7 +35,7 @@
     function follow(t){show(Math.min(count-1,Math.floor(t.progress*count)));}
     function go(i){
       i=(i+count)%count;
-      window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*(i+.5)/count,behavior:'instant'});
+      nav.scrollTo(trigger.start+(trigger.end-trigger.start)*(i+.5)/count, { immediate: true });
       ScrollTrigger.update();show(i);
     }
     function open(){

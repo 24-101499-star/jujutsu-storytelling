@@ -1,12 +1,3 @@
-/* ==========================================================================
-   YOU ARE CURSED — navigation.js
-   - Lenis smooth scrolling, driven by GSAP's ticker so ScrollTrigger and
-     Lenis share one clock (no double rAF, no drift)
-   - Nav links that scroll to their section, active-link tracking
-   - Mobile menu (focus-trapped, Escape to close)
-   - Character selection: save the id in localStorage, then an ink
-     transition into character.html
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = window.YAC;
@@ -15,8 +6,8 @@
   let lenis = null;
 
   function initLenis() {
-    return null; // Native scrolling avoids wheel interpolation lag.
-    lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.4 });
+    if (lenis || env.reducedMotion || !window.Lenis || !window.ScrollTrigger || !window.gsap) return lenis;
+    lenis = new Lenis({ lerp: 0.14, smoothWheel: true, allowNestedScroll: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -25,7 +16,7 @@
 
   function scrollTo(target, opts = {}) {
     const el = typeof target === 'string' ? $(target) : target;
-    if (lenis) { lenis.scrollTo(el == null ? 0 : el, { offset: 0, duration: opts.duration ?? 1.8, immediate: !!opts.immediate, easing: (t) => 1 - Math.pow(1 - t, 4), force: true }); return; }
+    if (lenis) { lenis.scrollTo(el == null ? 0 : el, { offset: 0, duration: opts.duration ?? 0.95, immediate: !!opts.immediate, easing: (t) => 1 - Math.pow(1 - t, 4), force: true }); return; }
     const y = typeof el === 'number' ? el : el ? el.getBoundingClientRect().top + window.scrollY : 0;
     window.scrollTo({ top: y, behavior: env.reducedMotion || opts.immediate ? 'auto' : 'smooth' });
   }
@@ -58,12 +49,12 @@
         closeMenu && closeMenu();
         scrollTo(target);
         history.replaceState(null, '', id);
-        // move focus for keyboard and screen-reader users without a jump
+
         target.setAttribute('tabindex', '-1');
         setTimeout(() => target.focus({ preventScroll: true }), 900);
       });
     });
-    // active link follows the section in view
+
     $$('#siteNav a[href^="#"]').forEach((a) => {
       const sec = $(a.getAttribute('href'));
       if (!sec || !window.ScrollTrigger) return;
@@ -74,7 +65,7 @@
     });
   }
 
-  /* Character selection → localStorage → character.html */
+
   function goToCharacter(id) {
     if (!YAC.getCharacter(id)) return;
     const stored=YAC.selectCharacter(id);

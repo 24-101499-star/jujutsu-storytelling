@@ -50,12 +50,12 @@
     </div>
   </header>
 
-  
+
 
   <main id="main">
     <p class="char-notice" id="charNotice" role="status" hidden></p>
 
-    <!-- ===== Hero: name + image (rendered from the selected character object) ===== -->
+
     <section class="char-hero" aria-labelledby="charName">
       <span class="char-hero__glyph" id="charGlyph" lang="ja" aria-hidden="true"></span>
       <div class="char-hero__copy">
@@ -85,7 +85,7 @@
       <button type="button" class="finger finger--char" data-finger="character"><span lang="ja">指</span></button>
     </section>
 
-    <!-- ===== Dossier: facts + voice actors ===== -->
+
     <section class="char-section dossier-grid" aria-labelledby="fileTitle" data-reveal="fade">
       <div class="char-card">
         <p class="file__tab">Sorcerer file</p>
@@ -99,7 +99,7 @@
       </div>
     </section>
 
-    <!-- ===== Biography + role ===== -->
+
     <section class="char-section bio" aria-labelledby="bioTitle" data-reveal="fade">
       <h2 class="char-section__title" id="bioTitle">Biography</h2>
       <p class="bio__text" id="charBio"></p>
@@ -107,13 +107,13 @@
       <p class="bio__role" id="charRole"></p>
     </section>
 
-    <!-- ===== Abilities ===== -->
+
     <section class="char-section abilities" aria-labelledby="abTitle" data-reveal="fade">
       <h2 class="char-section__title" id="abTitle"><span lang="ja">術式</span> Abilities</h2>
       <ul class="ability-list" id="charAbilities"></ul>
     </section>
 
-    <!-- ===== Signature / Domain ===== -->
+
     <section class="char-section signature" aria-labelledby="sigName" data-reveal="fade">
       <p class="signature__label" id="sigLabel"></p>
       <p class="signature__jp" id="sigJp" lang="ja"></p>
@@ -121,20 +121,20 @@
       <button type="button" class="btn btn--primary" id="sigBtn" data-magnetic><span>Feel it</span></button>
     </section>
 
-    <!-- ===== Relationships ===== -->
+
     <section class="char-section relations" aria-labelledby="relTitle" data-reveal="fade">
       <h2 class="char-section__title" id="relTitle">Connected files</h2>
       <ul class="relation-list" id="charRelations"></ul>
     </section>
 
-    <!-- ===== Classified (spoilers) ===== -->
+
     <section class="char-section classified" aria-labelledby="clsTitle" data-reveal="fade">
       <h2 class="char-section__title" id="clsTitle"><span lang="ja">機密</span> Classified</h2>
       <p class="hint">Spoilers for later arcs. Each line stays redacted until you choose to read it.</p>
       <ul class="classified-list" id="charClassified"></ul>
     </section>
 
-    <!-- ===== Character navigation ===== -->
+
     <nav class="char-nav" aria-label="Other sorcerers">
       <button type="button" class="navbtn" id="prevChar" data-cursor="Previous"><span class="navbtn__dir">← Prev</span><span class="navbtn__name"></span></button>
       <ul class="rail" id="charRail"></ul>
@@ -156,17 +156,16 @@
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
-  <script src="js/vendor/howler.core.min.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/art-manifest.js" defer></script>
   <script src="js/core.js" defer></script>
   <script src="js/performance.js" defer></script>
   <script src="js/audio-manifest.js" defer></script>
-  <script src="js/audio.js" defer></script>
+  <script src="js/audio.js?v=single2" defer></script>
   <script src="js/effects.js" defer></script>
   <script src="js/interactions.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/charfx.js" defer></script>
-  <script src="js/character.js" defer></script>
+  <script src="js/character.js?v=single2" defer></script>
 </body>
 </html>

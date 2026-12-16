@@ -1,4 +1,3 @@
-// Extract Japan from Natural Earth 1:10m (public domain, via the world-atlas npm package)
 const fs = require('fs');
 const path = require('path');
 const topojson = require(process.argv[2] + '/topojson-client');

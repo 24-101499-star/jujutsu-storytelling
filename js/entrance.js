@@ -1,4 +1,3 @@
-/* The wallpaper loops at its own speed. Scroll moves the title and reveals Shibuya. */
 (() => {
   const $=s=>document.querySelector(s);
   const root=document.documentElement, home=$('#home'), reel=$('.reel'), story=$('#shibuya');
@@ -33,8 +32,8 @@
   document.addEventListener('visibilitychange',sync);
   YAC.effects.onFreeze(sync);
 
-  // The left edge of Yuji's silhouette in the 1440 x 810 artwork. Apply the
-  // same cover crop as the film, so the letters slide behind his hair and coat.
+
+
   const profile=[[695,439],[707,447],[718,450],[715,440],[725,449],[745,449],[741,453],
     [770,460],[757,464],[780,470],[773,476],[786,476],[773,487],[777,499],[770,498],
     [760,546],[774,554],[801,545],[818,558],[838,573],[823,597],[846,604],[822,634],

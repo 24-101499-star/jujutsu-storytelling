@@ -1,15 +1,3 @@
-/* ==========================================================================
-   YOU ARE CURSED — techniques.js
-   Original interactions built on canonical cursed techniques.
-   Everything is drawn as abstract energy, light and typography: no
-   character, shikigami or prop artwork is recreated here.
-     gojo    Infinity (things slow and never arrive) · Blue · Red · Hollow Purple
-     sukuna  Dismantle (drag slashes) · Cleave (hold: adapts to toughness)
-     megumi  Ten Shadows: summon the ten shikigami by name from the shadow
-     yuji    Black Flash timing · Divergent Fist on a near miss
-     nobara  Nails · Resonance through the straw doll · Hairpin
-   Plus the Domain barrier you draw yourself (domain section).
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = window.YAC;
@@ -17,7 +5,7 @@
   const sfx = (n, ...a) => YAC.audio && YAC.audio.sfx(n, ...a);
   const TAU = Math.PI * 2;
 
-  let st = null;            // shared Stage for the lab canvas
+  let st = null;
   let mode = 'gojo';
   const modes = {};
   const info = () => $('#labInfo');
@@ -30,7 +18,7 @@
   }
   const ability = (id, name) => (YAC.getCharacter(id).abilities.find((a) => a.name === name) || {});
 
-  /* ======================= GOJO — Limitless ======================= */
+
   modes.gojo = (() => {
     const P = []; let orb = null; let purple = null; let shake = 0;
     const N = () => (env.touch ? 110 : 190);
@@ -65,7 +53,7 @@
         const { ctx, w, h } = s;
         ctx.fillStyle = 'rgba(2, 6, 14, 0.35)'; ctx.fillRect(0, 0, w, h);
         const cx = pointer.x, cy = pointer.y, R0 = 46, R1 = 170;
-        // Infinity rings
+
         for (let i = 0; i < 6; i++) {
           const r = R0 + Math.pow(i / 6, 1.6) * R1 + (frozen ? 0 : (s.t * 18) % 12);
           ctx.strokeStyle = `rgba(150, 220, 255, ${0.16 - i * 0.022})`;
@@ -78,7 +66,7 @@
           if (!frozen) {
             let tx = cx, ty = cy, sp = p.sp;
             const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy) || 1;
-            // Zeno's paradox: speed shrinks as the remaining distance halves
+
             sp *= clamp((d - R0) / R1, 0, 1);
             if (orb) {
               const ox = orb.x - p.x, oy = orb.y - p.y, od = Math.hypot(ox, oy) || 1, age = s.t - orb.t0;
@@ -123,7 +111,7 @@
     };
   })();
 
-  /* ======================= SUKUNA — Shrine ======================= */
+
   modes.sukuna = (() => {
     let cells = [], pieces = [], slashes = [], drag = null, hold = null;
     const TOUGH = ['', '弱', '中', '強'];
@@ -136,7 +124,7 @@
         cells.push({ poly: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], tough: 1 + Math.floor(Math.random() * 3), cracks: [] });
       }
     }
-    // split a convex polygon by the line through a,b (Sutherland–Hodgman half-planes)
+
     function clip(poly, a, b, keepLeft) {
       const side = (p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
       const out = [];
@@ -152,7 +140,7 @@
       const side = (p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
       let pos = 0, neg = 0; poly.forEach((p) => (side(p) > 0 ? pos++ : neg++));
       if (!pos || !neg) return false;
-      // segment must actually pass over the polygon's bounding box
+
       const xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]);
       const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
       return !(Math.max(a[0], b[0]) < minX || Math.min(a[0], b[0]) > maxX || Math.max(a[1], b[1]) < minY || Math.min(a[1], b[1]) > maxY);
@@ -195,7 +183,7 @@
       frame(s, dt, frozen) {
         const { ctx, w, h } = s;
         ctx.clearRect(0, 0, w, h);
-        // Cleave: hold still on a talisman, the cut adapts to its toughness
+
         if (hold && !frozen) {
           const k = clamp((s.t - hold.t0) / 0.6, 0, 1);
           ctx.strokeStyle = 'rgba(255,60,80,0.9)'; ctx.lineWidth = 2;
@@ -259,7 +247,7 @@
     return inside;
   }
 
-  /* ======================= MEGUMI — Ten Shadows ======================= */
+
   modes.megumi = (() => {
     let selected = 'dogs', summons = [], ripples = [], mahoragaArmed = false, adaptations = 0;
     const list = () => YAC.SHIKIGAMI;
@@ -299,7 +287,7 @@
       frame(s, dt, frozen) {
         const { ctx, w, h } = s;
         ctx.fillStyle = 'rgba(1, 2, 8, 0.5)'; ctx.fillRect(0, 0, w, h);
-        // the shadow under the pointer
+
         const cx = pointer.has ? pointer.x : w / 2, cy = pointer.has ? pointer.y : h * 0.62;
         for (let i = 0; i < 26; i++) {
           const a = (i / 26) * TAU + Math.sin(s.t * 0.7 + i) * 0.2;
@@ -332,7 +320,7 @@
     };
   })();
 
-  /* ======================= YUJI — Black Flash ======================= */
+
   modes.yuji = (() => {
     let cycleStart = 0, period = 1.25, result = null, streak = 0, zone = false, bolts = [];
     let best = parseInt(store.get(KEYS.blackFlash, '0'), 10) || 0;
@@ -380,12 +368,12 @@
         ctx.fillStyle = 'rgba(8, 2, 2, 0.4)'; ctx.fillRect(0, 0, w, h);
         const k = ((s.t - cycleStart) % period) / period;
         const r = R_START - (R_START - R_TARGET) * k;
-        // the fist (target)
+
         ctx.strokeStyle = 'rgba(255, 90, 70, 0.9)'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(cx, cy, R_TARGET, 0, TAU); ctx.stroke();
         ctx.strokeStyle = zone ? 'rgba(255, 30, 60, 0.35)' : 'rgba(255, 90, 70, 0.2)'; ctx.lineWidth = (zone ? 14 : 9) * 2;
         ctx.beginPath(); ctx.arc(cx, cy, R_TARGET, 0, TAU); ctx.stroke();
-        // incoming cursed energy ring
+
         ctx.strokeStyle = 'rgba(255, 220, 200, 0.85)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
         if (result) {
@@ -406,7 +394,7 @@
     };
   })();
 
-  /* ======================= NOBARA — Straw Doll ======================= */
+
   modes.nobara = (() => {
     let targets = [], waves = [], bursts = [];
     const doll = { x: 0, y: 0, r: 52 };
@@ -446,7 +434,7 @@
       frame(s, dt, frozen) {
         const { ctx, w, h } = s; const S = tSize(s);
         ctx.clearRect(0, 0, w, h);
-        // straw doll seal (typographic, not a drawing of the prop)
+
         ctx.save(); ctx.translate(doll.x, doll.y);
         ctx.strokeStyle = 'rgba(255, 210, 120, 0.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, doll.r, 0, TAU); ctx.stroke();
         ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.arc(0, 0, doll.r + 10 + Math.sin(s.t * 3) * 3, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
@@ -486,7 +474,7 @@
     };
   })();
 
-  /* ======================= Lab wiring ======================= */
+
   function switchMode(next) {
     if (!modes[next] || !st) return;
     if (modes[mode] && modes[mode].leave) modes[mode].leave(st);
@@ -537,10 +525,7 @@
     switchMode('gojo');
   }
 
-  /* ======================================================================
-     DOMAIN — draw the barrier (Unlimited Void) or release it (Malevolent
-     Shrine, which needs no barrier). The climax itself lives in scenes.js.
-     ====================================================================== */
+
   function initDomain() {
     const canvas = $('#domainCanvas');
     if (!canvas) return;
@@ -621,7 +606,7 @@
     canvas.addEventListener('pointerup', end);
     canvas.addEventListener('pointercancel', end);
     $$('[data-domain-pick]').forEach((b) => b.addEventListener('click', () => setKind(b.dataset.domainPick)));
-    // keyboard / accessibility path: a plain button does the same thing
+
     const kb = $('#domainExpandBtn');
     if (kb) kb.addEventListener('click', () => expand(true));
     setKind('void');

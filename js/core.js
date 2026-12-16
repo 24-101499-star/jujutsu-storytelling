@@ -1,14 +1,8 @@
-/* ==========================================================================
-   YOU ARE CURSED — core.js
-   Shared helpers for both pages: DOM utils, safe storage, environment,
-   text splitting (SplitType), the asset loader, art lookups and the toast.
-   Classic script (no ES modules) so the site also runs from file://.
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = (window.YAC = window.YAC || {});
 
-  /* ---------- DOM + maths ---------- */
+
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -18,16 +12,16 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  /* ---------- Storage: never throws (private mode / blocked storage) ---------- */
+
   const KEYS = {
     character: 'yac:selectedCharacter',
-    sound: 'yac:sound',            // 'on' | 'off'
-    volume: 'yac:volume',          // 0..1
-    energy: 'yac:energy',          // cursed energy 0..100
-    fingers: 'yac:fingers',        // JSON array of found finger ids
-    exorcised: 'yac:exorcised',    // apparitions exorcised
+    sound: 'yac:sound',
+    volume: 'yac:volume',
+    energy: 'yac:energy',
+    fingers: 'yac:fingers',
+    exorcised: 'yac:exorcised',
     blackFlash: 'yac:blackFlashBest',
-    domains: 'yac:domains',        // JSON array of expanded domains
+    domains: 'yac:domains',
     vow: 'yac:vow',
   };
   const store = {
@@ -37,10 +31,10 @@
     set(key, value) { try { localStorage.setItem(key, String(value)); return true; } catch (e) { return false; } },
     json(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } },
     setJSON(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } },
-    remove(key) { try { localStorage.removeItem(key); } catch (e) { /* ignore */ } },
+    remove(key) { try { localStorage.removeItem(key); } catch (e) {   } },
   };
 
-  /* ---------- Environment ---------- */
+
   const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const env = {
     reducedMotion: mqReduce.matches,
@@ -59,9 +53,7 @@
     mqReduce.addEventListener('change', (e) => { env.reducedMotion = e.matches; root.classList.toggle('reduce-motion', e.matches); });
   }
 
-  /* ---------- Text splitting ----------
-     Uses SplitType when present; otherwise a tiny fallback. The original text
-     stays available to assistive tech through aria-label. */
+
   function split(el, types = 'chars') {
     if (!el) return [];
     if (el.dataset.split) return $$('.char, .word', el);
@@ -87,7 +79,7 @@
     return out;
   }
 
-  // Random glyphs that settle into the real text (decode effect)
+
   const NOISE = '呪術廻戦領域展開黒閃無量空処解捌釘影残穢帳#%&*+=<>/';
   function scramble(el, finalText, duration = 900) {
     return new Promise((resolve) => {
@@ -105,8 +97,7 @@
     });
   }
 
-  /* ---------- Asset loader with real progress ----------
-     Each task is a promise; a failing asset resolves to null and never blocks. */
+
   function createLoader(onProgress) {
     const tasks = [];
     let done = 0;
@@ -134,8 +125,7 @@
     };
   }
 
-  /* ---------- Official art (provided by the site owner) ----------
-     js/art-manifest.js lists what exists. Small screens get the -sm file. */
+
   const ART = window.YAC_ART || { scenes: {}, characters: {} };
   function artSrc(entry, preferSmall) {
     if (!entry) return null;
@@ -146,7 +136,7 @@
   const sceneArt = (key, small) => artSrc(ART.scenes[key], small);
   const characterArt = (id) => ART.characters[id] || null;
 
-  /* Image with a typographic fallback: host gets .is-fallback on error. */
+
   function bindImageFallback(img) {
     const host = img.closest('[data-fallback-host]') || img.parentElement;
     const fail = () => { host.classList.add('is-fallback'); img.hidden = true; };
@@ -154,14 +144,14 @@
     if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fail();
   }
 
-  /* ---------- Characters ---------- */
+
   const getCharacter = (id) => (YAC.CHARACTERS || []).find((c) => c.id === id) || null;
   function selectCharacter(id) {
     if (!getCharacter(id)) return false;
     return store.set(KEYS.character, id);
   }
 
-  /* ---------- Cursed energy (shared progression) ---------- */
+
   const energyListeners = new Set();
   const energy = {
     get: () => clamp(parseInt(store.get(KEYS.energy, '0'), 10) || 0, 0, 100),
@@ -175,7 +165,7 @@
     onChange(fn) { energyListeners.add(fn); fn(energy.get(), 0); },
   };
 
-  /* ---------- Toast ---------- */
+
   let toastTimer;
   function toast(msg, tone = '') {
     let el = $('#toast');

@@ -1,12 +1,3 @@
-/* ==========================================================================
-   YOU ARE CURSED — character.js (character.html)
-   1. read the selected id from localStorage
-   2. find the matching object in YAC.CHARACTERS
-   3. render every section from it and restyle the page in its colours
-   4. let the visitor move between characters without leaving the page
-   Missing or invalid storage never breaks the page: it falls back to the
-   first file and says so.
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = window.YAC;
@@ -15,7 +6,7 @@
   let current = null;
   let fx = null;
 
-  /* ---------- Which character? ---------- */
+
   function resolveCharacter() {
     const id = new URLSearchParams(location.search).get('id') || store.get(KEYS.character, null);
     const found = id ? YAC.getCharacter(id) : null;
@@ -29,7 +20,7 @@
     return { c: fallback, note };
   }
 
-  /* ---------- Rendering ---------- */
+
   const byId = (id) => YAC.getCharacter(id);
   function portrait(c, cls = '') {
     const art = YAC.characterArt(c.id);
@@ -48,7 +39,7 @@
     document.title = `${c.name} · YOU ARE CURSED`;
     $('meta[name="description"]').setAttribute('content', `${c.name} (${c.nameJP}): ${c.epithet}. File from YOU ARE CURSED, a Jujutsu Kaisen fan experience.`);
 
-    // hero
+
     $('#charGlyph').textContent = c.glyph;
     $('#charEyebrow').textContent = c.group;
     $('#charName').textContent = c.name;
@@ -59,7 +50,7 @@
     const art = YAC.characterArt(c.id);
     $('#charArtCredit').textContent = art ? `${art.label} · ©芥見下々/集英社・呪術廻戦製作委員会` : 'Artwork slot: add an official image to show it here.';
 
-    // dossier (required: voice actor)
+
     $('#charFacts').innerHTML = [
       ['Grade', c.grade], ['Affiliation', c.affiliation], ['Birthday', c.birthday], ['Technique', c.technique],
     ].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
@@ -67,11 +58,11 @@
       <div><dt><span lang="ja">日本語</span> Japanese voice</dt><dd>${esc(c.voice.jp)}</dd></div>
       <div><dt>English dub</dt><dd>${esc(c.voice.en)}</dd></div>`;
 
-    // biography + role
+
     $('#charBio').textContent = c.bio;
     $('#charRole').textContent = c.role;
 
-    // abilities: tap / click / keyboard to expand
+
     $('#charAbilities').innerHTML = c.abilities.map((a, i) => `
       <li class="ability">
         <button type="button" class="ability__head" aria-expanded="${i === 0}" aria-controls="ab-${i}" id="abh-${i}">
@@ -88,12 +79,12 @@
       if (open) { fx && fx.burst(); YAC.audio.sfx('energy'); }
     }));
 
-    // signature / domain
+
     $('#sigLabel').textContent = c.signature.label;
     $('#sigName').textContent = c.signature.name;
     $('#sigJp').textContent = c.signature.jp;
 
-    // relationships → switch in place
+
     $('#charRelations').innerHTML = c.relations.map((r) => {
       const o = byId(r.id);
       if (!o || !YAC.characterArt(o.id)?.cutout) return '';
@@ -105,7 +96,7 @@
     }).join('');
     $$('#charRelations img').forEach(YAC.bindImageFallback);
 
-    // classified (spoilers)
+
     $('#charClassified').innerHTML = c.classified.map((t, i) => `
       <li><button type="button" class="redacted" aria-expanded="false" aria-label="Classified entry ${i + 1}: reveal the spoiler">
         <span class="redacted__bar" aria-hidden="true"></span><span class="redacted__text">${esc(t)}</span>
@@ -117,7 +108,7 @@
       YAC.audio.sfx('glitch');
     }));
 
-    // navigation rail
+
     $$('.rail__item').forEach((b) => { const on = b.dataset.switch === c.id; b.classList.toggle('is-on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); });
     const featured = YAC.CHARACTERS.filter((item) => YAC.characterArt(item.id)?.cutout);
     const i = featured.findIndex((item) => item.id === c.id), n = featured.length;
@@ -138,7 +129,7 @@
       </button></li>`).join('');
   }
 
-  /* ---------- Switching characters without reloading ---------- */
+
   let switching = false;
   async function switchTo(id) {
     const next = byId(id);
@@ -174,16 +165,14 @@
     $$('[data-reveal="fade"]').forEach((el) => {
       gsap.from(el, { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
     });
-    // portrait parallax while scrolling the hero
+
     gsap.to('#charPortrait', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.char-hero', start: 'top top', end: 'bottom top', scrub: 1 } });
     gsap.to('.char-hero__glyph', { yPercent: 25, ease: 'none', scrollTrigger: { trigger: '.char-hero', start: 'top top', end: 'bottom top', scrub: 1 } });
   }
 
-  /* ---------- Audio: respect the visitor's earlier choice ---------- */
+
   function initAudio() {
-    YAC.audio.bindControls();
     YAC.audio.setScene('character', 0);
-    if (store.get(KEYS.sound, 'on') !== 'off') YAC.audio.start();
   }
 
   document.addEventListener('DOMContentLoaded', async () => {

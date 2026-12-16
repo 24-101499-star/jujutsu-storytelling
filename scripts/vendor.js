@@ -1,4 +1,3 @@
-// After `npm install`, rebuild js/vendor from node_modules: `npm run vendor`
 const { execSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const nm = path.resolve(__dirname, '..', 'node_modules'), out = path.resolve(__dirname, '..', 'js', 'vendor');

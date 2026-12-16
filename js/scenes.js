@@ -1,20 +1,3 @@
-/* ==========================================================================
-   YOU ARE CURSED — scenes.js
-   Scroll → one continuous camera move through the 3D world (world.js).
-   Each chapter of the page owns a stretch of the camera path; the stretches
-   are joined end to end, so the journey never cuts.
-
-   Motion personalities per chapter (from the art direction and the camera
-   study of the anime's first opening):
-     Shibuya    slow and atmospheric: long calm takes, 1–2 % drift
-     Anomaly    flash frames, then silence: the world stops
-     Energy     the light follows your hand
-     Jujutsu    a climb out of the city into dawn
-     Arcs       a gallery walk past the official key visuals
-     Sorcerers  whip-pans between characters, then a hold
-     Domain     one long continuous fall through the domain
-     Finale     the camera pulls back: the whole thread, at once
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = window.YAC;
@@ -23,7 +6,7 @@
   let W, R, nav;
   const audio = () => YAC.audio;
 
-  /* ---------- Rig tweening (colour arrays go through a proxy) ---------- */
+
   const colorTransitions = {};
   function setRig(vars, duration = 1, ease = 'power2.inOut') {
     const scalars = {};
@@ -38,7 +21,7 @@
     return gsap.to(R, Object.assign({ duration, ease, overwrite: 'auto' }, scalars));
   }
 
-  /* ---------- Atmospheres ---------- */
+
   const NIGHT = { sky: [0.01, 0.012, 0.028], horizon: [0.035, 0.03, 0.055], skyInk: [0.14, 0.08, 0.22], skyInkAmt: 0.35, fog: [0.022, 0.02, 0.035] };
   const MOODS = {
     home: Object.assign({}, NIGHT, { threadReveal: 0, threadSwell: 0, motes: 0, fogDensity: 0.024, rain: 0.35, wet: 1, city: 1, signs: 0.9, cross: 1, thread: 0.9, threadDanger: 0, exposure: 0.95, saturation: 0.95, reveal: 0, curtain: 0, domain: 0, void: 0, shrine: 0, slash: 0, focusAmt: 0, freeze: 0, rainSpeed: 1 }),
@@ -53,7 +36,7 @@
   };
   const mood = (name, d = 1.4) => setRig(name === 'finale' ? MOODS[name] : Object.assign({ threadReveal: 0, threadSwell: 0 }, MOODS[name]), d);
 
-  /* ---------- Chapters → camera path ---------- */
+
   const CHAPTERS = [
     { sel: '#home', from: 'heroStart', to: 'hero', mood: 'home' },
     { sel: '#shibuya', from: 'hero', to: 'crossing', mood: 'shibuya' },
@@ -67,7 +50,7 @@
     { sel: '#finale', from: 'domainDeep', to: 'finale', mood: 'finale' },
   ];
   let bounds = [];
-  const ease = (x) => x * x * (3 - 2 * x) * 0.35 + x * 0.65; // gentle in/out, never stalls
+  const ease = (x) => x * x * (3 - 2 * x) * 0.35 + x * 0.65;
   function measure() {
     bounds = CHAPTERS.map((c) => {
       const el = $(c.sel);
@@ -84,7 +67,7 @@
     let b = bounds[0];
     for (const x of bounds) if (y >= x.top) b = x;
     let from = W.stopU(b.c.from), to = W.stopU(b.c.to);
-    // the domain chapter continues through the descent only once a domain is open
+
     if (b.c.sel === '#domain' && document.documentElement.classList.contains('in-domain')) to = W.stopU('domainDeep');
     const k = clamp((y - b.top) / Math.max(1, b.end - b.top), 0, 1);
     return from + (to - from) * ease(k);
@@ -95,7 +78,7 @@
       onUpdate: (self) => {
         if (anomalyRunning) return;
         R.u = uAt(self.scroll());
-        // falling through an open domain: the world turns around you (one long take)
+
         const d = bounds.find((b) => b.c.sel === '#domain');
         if (d && document.documentElement.classList.contains('in-domain') && !env.reducedMotion) {
           const k = clamp((self.scroll() - d.top) / Math.max(1, d.end - d.top), 0, 1);
@@ -107,7 +90,7 @@
     measure();
   }
 
-  /* ---------- Section → mood / audio / HUD ---------- */
+
   function sectionState(sel, onEnter) {
     const el = $(sel);
     if (!el) return;
@@ -123,23 +106,23 @@
     fn && fn(dir);
   }
 
-  /* ---------- Typography reveals: one personality per chapter ---------- */
+
   function revealType(root) {
-    // chars rise out of a mask (default)
+
     $$('[data-reveal="chars"]', root).forEach((el) => {
       const chars = YAC.split(el, 'chars');
       gsap.set(chars, { yPercent: 110, opacity: 0 });
       ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true,
         onEnter: () => gsap.to(chars, { yPercent: 0, opacity: 1, duration: env.reducedMotion ? 0.01 : 0.9, ease: 'expo.out', stagger: 0.022 }) });
     });
-    // words surface from blur (cursed energy)
+
     $$('[data-reveal="words"]', root).forEach((el) => {
       const words = YAC.split(el, 'words');
       gsap.set(words, { opacity: 0, filter: 'blur(8px)' });
       ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true,
         onEnter: () => gsap.to(words, { opacity: 1, filter: 'blur(0px)', duration: env.reducedMotion ? 0.01 : 0.9, ease: 'power2.out', stagger: 0.03 }) });
     });
-    // Animate only when a file enters the viewport. A jump to this chapter must never hide a file.
+
     if (!env.reducedMotion && 'IntersectionObserver' in window) {
       const files = new IntersectionObserver(entries=>{
         for(const {target,isIntersecting} of entries){
@@ -151,7 +134,7 @@
       });
       $$('[data-reveal="wipe"]',root).forEach(el=>files.observe(el));
     }
-    // glitch-in for supernatural moments
+
     $$('[data-reveal="glitch"]', root).forEach((el) => {
       gsap.set(el, { opacity: 0 });
       ScrollTrigger.create({ trigger: el, start: 'top 80%', once: true,
@@ -159,86 +142,104 @@
     });
   }
 
-  /* ---------- 01 Home ---------- */
+
   function home() {
     sectionState('#home', () => mood('home'));
   }
 
-  /* ---------- 02 Shibuya: slow descent, words appear in the rain ---------- */
+
   function tokyo() {
     sectionState('#shibuya', () => mood('shibuya'));
   }
 
-  /* ---------- 03 Reality breaks ---------- */
+
   let anomalyPlayed = false, anomalyRunning = false;
-  async function playAnomaly(full) {
+  async function playAnomaly(full, trigger) {
     if (anomalyRunning) return;
     anomalyRunning = true;
     const sec = $('#anomaly');
     const t1 = $('#anomalyLine1'), t2 = $('#anomalyLine2'), t3 = $('#anomalyLine3');
     [t1, t2, t3].forEach((t) => t && gsap.set(t, { opacity: 0 }));
     const rm = env.reducedMotion;
-    if (full && !rm) {
-      nav && nav.lock();
-      for (let i = 0; i < 4; i++) {           // flash frames before silence
-        R.flash = 0.5; R.glitch = 0.8; R.rgb = 1.4;
-        YAC.effects.glitch(90, sec);
-        await wait(80);
-        R.flash = 0; R.glitch = 0; R.rgb = 0.4;
-        await wait(70);
+    try {
+      if (full && !rm) {
+
+        for (let i = 0; i < 4; i++) {
+          R.flash = 0.5; R.glitch = 0.8; R.rgb = 1.4;
+          YAC.effects.glitch(90, sec);
+          await wait(80);
+          if (trigger && !trigger.isActive) return;
+          R.flash = 0; R.glitch = 0; R.rgb = 0.4;
+          await wait(70);
+          if (trigger && !trigger.isActive) return;
+        }
       }
+
+      R.rainSpeed = 0; R.freeze = 1;
+      audio() && audio().cut(true);
+      sec.classList.add('is-stopped');
+      gsap.to(t1, { opacity: 1, duration: 0.2 });
+      await YAC.scramble($('span', t1) || t1, '…DID YOU FEEL THAT?', rm ? 0 : 900);
+      if (trigger && !trigger.isActive) return;
+      await wait(rm ? 300 : 1100);
+      if (trigger && !trigger.isActive) return;
+      gsap.to(t1, { opacity: 0, duration: 0.4 });
+      gsap.to(t2, { opacity: 1, duration: 0.6 });
+      audio() && audio().sfx('whoosh');
+
+      setRig({ threadDanger: 1 }, 1.8);
+      await new Promise((r) => gsap.to(R, { curtain: 1, duration: rm ? 0.4 : 2.2, ease: 'power2.in', onComplete: r, onInterrupt: r }));
+      if (trigger && !trigger.isActive) return;
+      if (!rm) {
+        R.freeze = 0;
+        R.rainSpeed = -2.4;
+        YAC.effects.glitch(500, sec);
+        await wait(420);
+        if (trigger && !trigger.isActive) return;
+      }
+      R.rainSpeed = 1; R.freeze = 0;
+      audio() && audio().cut(false);
+      audio() && audio().sfx('heartbeat');
+      sec.classList.remove('is-stopped');
+      gsap.to(t2, { opacity: 0, duration: 0.3 });
+
+      setRig({ signs: 0.55, skyInkAmt: 0.9, skyInk: [0.35, 0.1, 0.25], exposure: 1.05 }, 1.2);
+      gsap.fromTo(t3, { opacity: 0, scale: 1.15, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: rm ? 0.2 : 0.9, ease: 'expo.out' });
+      audio() && audio().sfx('impact', 0.9);
+
+    } finally {
+      sec.classList.remove('is-stopped');
+      R.freeze = 0;
+      R.rainSpeed = 1;
+      R.flash = R.glitch = R.rgb = 0;
+      anomalyPlayed = true;
+      anomalyRunning = false;
+      R.u = uAt(window.scrollY);
+      YAC.apparitions && YAC.apparitions.enable();
     }
-    // THE WORLD STOPS: rain hangs in the air, sound cuts, the camera stops
-    R.rainSpeed = 0; R.freeze = 1;
-    audio() && audio().cut(true);
-    sec.classList.add('is-stopped');
-    gsap.to(t1, { opacity: 1, duration: 0.2 });
-    await YAC.scramble($('span', t1) || t1, '…DID YOU FEEL THAT?', rm ? 0 : 900);
-    await wait(rm ? 300 : 1100);
-    gsap.to(t1, { opacity: 0, duration: 0.4 });
-    gsap.to(t2, { opacity: 1, duration: 0.6 });
-    audio() && audio().sfx('whoosh');
-    // the Curtain (帳) pours down over the crossing; the thread turns red
-    setRig({ threadDanger: 1 }, 1.8);
-    await new Promise((r) => gsap.to(R, { curtain: 1, duration: rm ? 0.4 : 2.2, ease: 'power2.in', onComplete: r }));
-    if (!rm) { R.freeze = 0; R.rainSpeed = -2.4; YAC.effects.glitch(500, sec); await wait(420); }   // rain runs backwards
-    R.rainSpeed = 1; R.freeze = 0;
-    audio() && audio().cut(false);
-    audio() && audio().sfx('heartbeat');
-    sec.classList.remove('is-stopped');
-    gsap.to(t2, { opacity: 0, duration: 0.3 });
-    
-    setRig({ signs: 0.55, skyInkAmt: 0.9, skyInk: [0.35, 0.1, 0.25], exposure: 1.05 }, 1.2);
-    gsap.fromTo(t3, { opacity: 0, scale: 1.15, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: rm ? 0.2 : 0.9, ease: 'expo.out' });
-    audio() && audio().sfx('impact', 0.9);
-    nav && nav.unlock();
-    anomalyPlayed = true;
-    anomalyRunning = false;
-    R.u = uAt(window.scrollY);
-    YAC.apparitions && YAC.apparitions.enable();
   }
   function anomaly() {
     const st = ScrollTrigger.create({
       trigger: '#anomaly', start: 'top top', end: '+=160%', pin: true,
       onEnter: () => setTimeout(() => {
-        // Skip the sequence on a menu jump. Leave the destination lighting intact.
+
         if (!st.isActive) { if (!anomalyPlayed) { anomalyPlayed = true; YAC.apparitions && YAC.apparitions.enable(); } return; }
-        playAnomaly(!anomalyPlayed);
+        playAnomaly(!anomalyPlayed, st);
       }, 60),
       onEnterBack: () => setRig({ curtain: 1, threadDanger: 1 }, 0.8),
     });
     sectionState('#anomaly');
   }
 
-  /* ---------- 04 Cursed energy ---------- */
+
   function energyScene() { sectionState('#energy', () => mood('energy', 1.2)); }
 
-  /* ---------- 05 Jujutsu High: climb into dawn ---------- */
+
   function high() {
     sectionState('#jujutsu-high', () => { mood('high', 2); audio() && audio().sfx('whoosh'); });
   }
 
-  /* ---------- 06 Arcs: scroll, tap or turn the seven windows ---------- */
+
   function episodes() {
     const list=YAC.ARCS, sec=$('#episodes'), idx=$('#arcIndex');
     const dialog=$('#arcDialog'), panel=$('#arcPanel'), print=$('.vault-print');
@@ -272,7 +273,7 @@
       }
       if(!env.reducedMotion)gsap.fromTo(summary,{opacity:.58,x:10},{opacity:1,x:0,duration:.28,overwrite:true});
     }
-    // The centre of each interval is a stop, with a smooth dolly to the next.
+
     let settle;
     function follow(self){
       const raw=clamp(self.progress*n-.5,0,n-1), start=Math.floor(raw);
@@ -282,7 +283,7 @@
       clearTimeout(settle);
       if(W.ready){
         W.walkArcs(env.reducedMotion ? stop : position);
-        // Finish the turn when the wheel stops between two prints. The page stays put.
+
         if(!env.reducedMotion && stop!==position) settle=setTimeout(()=>W.walkArcs(stop),190);
       }
       show(stop);
@@ -295,7 +296,7 @@
     function go(i){
       clearTimeout(settle);
       i=wrap(i);
-      window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*(i+.5)/n,behavior:'instant'});
+      nav.scrollTo(trigger.start+(trigger.end-trigger.start)*(i+.5)/n, { immediate: true });
       ScrollTrigger.update();
       if(W.ready)W.walkArcs(i);
       show(i);
@@ -376,17 +377,17 @@
     sectionState('#episodes',()=>mood('episodes',.72));
   }
 
-  /* ---------- 07 Character gallery ---------- */
+
   function sorcerers() {
     YAC.archive.mount();
     sectionState('#sorcerers', () => mood('sorcerers'));
   }
   function hexToRgb(hex) { const n = parseInt(hex.slice(1), 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
 
-  /* ---------- 08 Techniques ---------- */
+
   function techniques() { sectionState('#techniques', () => mood('techniques')); }
 
-  /* ---------- 09 Domain ---------- */
+
   function domain() {
     sectionState('#domain', () => { if (!document.documentElement.classList.contains('in-domain')) mood('domain', 1.2); });
   }
@@ -397,7 +398,7 @@
     root.classList.add('in-domain');
     root.dataset.domain = kind;
     const portrait = $('#domainPortrait'); if (portrait) { portrait.src = 'assets/images/characters/' + d.owner + '.webp'; portrait.alt = d.owner === 'gojo' ? 'Satoru Gojo' : 'Ryomen Sukuna'; }
-    window.dispatchEvent(new Event('yac-domain-sound')); 
+
     audio() && audio().setScene('domain');
     audio() && audio().sfx('domain');
     YAC.apparitions && YAC.apparitions.disable();
@@ -427,7 +428,7 @@
     ScrollTrigger.refresh();
   }
 
-  /* ---------- 10 Finale: pull back, the whole thread ---------- */
+
   function finale() {
     sectionState('#finale', () => {
       closeDomain();
@@ -442,7 +443,7 @@
       .fromTo(lines[1], { opacity: 0, scale: 1.3, filter: 'blur(12px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', ease: 'none' });
   }
 
-  /* ---------- Replay ---------- */
+
   function replay() {
     closeDomain();
     anomalyPlayed = false;
@@ -451,7 +452,7 @@
     nav && nav.scrollTo(0, { duration: env.reducedMotion ? 0 : 2.4 });
   }
 
-  /* ---------- Intro after ENTER: fall from the sky into Shibuya ---------- */
+
   function intro() {
     mood('home', 2.4);
     R.u = 0;

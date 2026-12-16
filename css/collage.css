@@ -1,0 +1,22 @@
+#home{background:#e4d0aa url('../assets/images/collage/paper.webp') center/cover;color:#201b19;min-height:100svh;padding-bottom:80px}
+#home::before{background:linear-gradient(90deg,#e8d7b9 0%,#e8d7b900 65%);opacity:.55}
+#home .hero__inner{grid-template-columns:1fr;min-height:70vh;isolation:isolate;align-items:center}
+#home .hero__copy{max-width:58%;z-index:3;pointer-events:auto}
+#home .hero__title{font-size:clamp(70px,12vw,190px);color:#201b19;line-height:.82;text-shadow:2px 2px #e7d5b3;max-width:100%;overflow-wrap:normal}
+#home .eyebrow,#home .hero__meta dt{color:#6b382e}#home .hero__meta div{border-color:#6b382e66}#home .hero__meta dd{color:#201b19}#home .scroll-cue{color:#201b19}
+#home .hero__tag{background:#a91d30;transform:rotate(-2deg)}
+.ancient-art{position:absolute;inset:-8% -4% -8% 34%;height:auto;margin:0;z-index:1;pointer-events:none;isolation:isolate;overflow:hidden;transform:translate(var(--mx),var(--my));transition:transform .25s ease-out}
+.ancient-art img{position:absolute;object-fit:cover;display:block;max-width:none}
+.collage-city{position:absolute;inset:3% 0 8% 14%;background:url('../assets/images/collage/street.webp') center/cover;clip-path:polygon(8% 4%,100% 0,100% 92%,0 100%,5% 67%,0 32%);mask-image:linear-gradient(90deg,transparent,#000 27%);opacity:.95}
+.collage-storm{width:70%;height:48%;right:-3%;top:-3%;mix-blend-mode:multiply;mask-image:linear-gradient(#000 55%,transparent 100%);transform:rotate(-5deg)}
+.collage-wave{width:110%;height:59%;left:-8%;bottom:-7%;object-position:left center;mix-blend-mode:multiply;mask-image:linear-gradient(0deg,#000 65%,transparent 100%);animation:wave-drift 8s ease-in-out infinite alternate}
+.collage-koi{width:32%;height:67%;right:6%;top:13%;object-fit:contain!important;transform:rotate(13deg);mask-image:radial-gradient(ellipse,#000 52%,transparent 76%);animation:koi-drift 7s ease-in-out infinite alternate}
+.collage-blossom{width:46%;height:auto;right:0;top:0;mix-blend-mode:multiply;transform:rotate(8deg)}
+.collage-jp{position:absolute;right:1%;top:9%;writing-mode:vertical-rl;font:900 clamp(36px,5vw,82px) serif;color:#f1dfbd;text-shadow:2px 2px #201b19;letter-spacing:.1em}
+.collage-stamp{position:absolute;right:5%;bottom:13%;background:#a91d30;color:#f4dfb9;padding:12px;font:bold 22px serif;transform:rotate(-8deg)}
+.ancient-index{color:#201b19;bottom:2%;right:4%;background:#e8d7b9;padding:5px}
+#shibuya{background:linear-gradient(0deg,#101014 0%,#10101433 45%,#10101488),url('../assets/images/collage/skyline.webp') center/cover}
+.loader-art{width:90px;height:50px;object-fit:contain;mix-blend-mode:screen;filter:invert(1)}
+@keyframes wave-drift{to{transform:translate(2%,-2%) rotate(-1deg)}}@keyframes koi-drift{to{transform:translate(-3%,-3%) rotate(9deg)}}
+@media(max-width:760px){#home .hero__inner{min-height:0;display:flex;flex-direction:column;align-items:stretch}#home .hero__copy{max-width:100%}#home .hero__title{font-size:clamp(55px,15vw,110px)}.ancient-art{position:relative;inset:auto;height:390px;margin:10px -15px 0}.collage-city{inset:0}.collage-jp{font-size:45px}}
+@media(prefers-reduced-motion:reduce){.ancient-art,.collage-wave,.collage-koi{animation:none;transition:none;transform:none}}

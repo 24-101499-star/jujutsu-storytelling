@@ -1,5 +1,3 @@
-// Only the Three.js classes world.js uses, bundled as a classic global (THREE)
-// so the site keeps working from file:// without ES-module CORS issues.
 export {
   WebGLRenderer, Scene, OrthographicCamera, PerspectiveCamera, Mesh, Group, InstancedMesh,
   PlaneGeometry, BoxGeometry, SphereGeometry, TubeGeometry, BufferGeometry, BufferAttribute,

@@ -1,10 +1,3 @@
-/* ==========================================================================
-   YOU ARE CURSED — performance.js
-   Adaptive quality. Picks a starting tier from the device, then watches the
-   real frame rate and steps quality down (never up mid-session) so the
-   experience never turns into a slideshow.
-     tier 2 = high (desktop GPU), 1 = medium, 0 = low (phones / weak GPUs)
-   ========================================================================== */
 (function () {
   'use strict';
   const YAC = window.YAC;
@@ -17,7 +10,7 @@
     const px = window.screen.width * window.screen.height * Math.pow(window.devicePixelRatio || 1, 2);
     if (env.touch && env.small()) return cores >= 8 && mem >= 6 ? 1 : 0;
     if (cores <= 4 || mem <= 4) return 1;
-    if (px > 8.5e6 && cores < 8) return 1; // 4K screens on mid CPUs
+    if (px > 8.5e6 && cores < 8) return 1;
     return 2;
   }
 
@@ -44,8 +37,7 @@
   };
   document.documentElement.dataset.quality = tier;
 
-  /* Frame-rate watchdog: averages over 2.5 s windows while the page is
-     visible. Two bad windows in a row drop one tier. */
+
   let frames = 0, windowStart = 0, bad = 0, running = false;
   function tick(now) {
     if (!running) return;
@@ -67,7 +59,7 @@
     requestAnimationFrame(tick);
   };
   document.addEventListener('visibilitychange', () => {
-    // a hidden tab throttles rAF: never judge performance from it
+
     windowStart = 0; frames = 0; bad = 0;
   });
 

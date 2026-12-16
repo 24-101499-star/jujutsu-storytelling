@@ -1,5 +1,3 @@
-/* Hotspot pixel coordinates in
-   assets/maps/japan-mission-map.webp (1600 x 1000), same projection. */
 window.YAC_MAP = {
  "width": 1600,
  "height": 1000,

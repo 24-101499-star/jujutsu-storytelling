@@ -1,6 +1,3 @@
-// Zero-dependency static server: `npm start` or `node scripts/serve.js [port]`
-// (The site also runs by double-clicking index.html; a server is only needed
-// for Lighthouse/performance testing.)
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
 const port = Number(process.argv[2]) || 5173;

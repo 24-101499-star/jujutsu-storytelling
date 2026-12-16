@@ -20,7 +20,7 @@
 .at-entrance .cursor__ring{border-color:#ffede69c;width:23px;height:23px;margin:-11.5px;box-shadow:0 0 3px #000a}
 .at-entrance .cursor__ring:after{content:'';position:absolute;inset:50%;width:4px;height:4px;background:#ff3636;transform:translate(-50%,-50%);border-radius:100%}
 .at-entrance .cursor.is-hover .cursor__ring{width:40px;height:40px;margin:-20px}
-/* Keep the full-width menu clear of the wordmark in short and portrait viewports. */
+
 @media(max-width:860px){
   .site-nav {padding:calc(var(--top) + 22px) 5vw 16px;overflow:auto}
   .site-nav ul {gap:min(2svh,18px)}

@@ -1,0 +1,22 @@
+#sorcerers {background:transparent}
+#sorcerers #personIndex {width:max-content;max-width:84vw;scrollbar-width:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;gap:4px;bottom:max(8.1%,68px)}
+#sorcerers #personIndex button {width:clamp(32px,2.7vw,50px)}
+#sorcerers #personIndex button:focus-visible {outline-offset:-3px}
+#sorcerers #openCharacter span + span,.vault-head #characterNumber{color:var(--file-accent)}
+#sorcerers #personLine {color:#fff2db}
+#sorcerers #flatCharacter img {width:100%;height:52vh;object-fit:contain;background:radial-gradient(ellipse,var(--file-accent),#0a090f 77%);border:2px solid var(--paper)}
+#sorcerers.flat-only .vault-flat {display:block;left:50%;top:43.5%;transform:translate(-50%,-50%);width:min(60vw,38vh)}
+@media(max-width:1060px){
+  #sorcerers #personIndex{bottom:10%}
+}
+@media(max-width:760px) and (orientation:portrait){
+  #sorcerers #personIndex{bottom:12%;max-width:92vw}
+  #sorcerers #flatCharacter img{height:42vh}
+  #sorcerers #personLine{letter-spacing:.15em}
+  #sorcerers #openCharacter{font-size:min(7vw,4vh)}
+}
+@media(max-height:650px){
+  #sorcerers #personIndex{bottom:10%}
+  #sorcerers #personIndex button{height:31px}
+}
+
