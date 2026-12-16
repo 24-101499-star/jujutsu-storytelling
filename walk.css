@@ -1,0 +1,65 @@
+
+#episodes{--gutter-walk:clamp(22px,3.65vw,84px);background:transparent}
+#episodes::before{background:linear-gradient(90deg,#05040bdd,transparent 39%,transparent 62%,#06061073),linear-gradient(#0504086e,transparent 21%,transparent 75%,#050509af)}
+#episodes .episodes__head,#arcSummary{position:absolute;top:50%;transform:translateY(-50%);width:28.5%;max-width:570px}
+#episodes .episodes__head{left:var(--gutter-walk);text-shadow:0 2px 15px #09080c}
+#episodes .episodes__title{font:400 min(5.3vw,10.8vh)/.97 var(--f-display);margin:0 0 2vh;letter-spacing:-.018em;color:#eee8de;text-transform:uppercase}
+#episodes .hint{font:clamp(11px,.9vw,15px)/1.55 var(--f-mono);max-width:42ch;color:#c3bdc6}
+#arcIndex{display:flex;gap:clamp(5px,.55vw,10px);flex-wrap:wrap;margin-top:clamp(12px,2.5vh,32px)}
+#arcIndex button{padding:clamp(6px,1vh,14px) clamp(7px,.67vw,16px);border:1px solid #d7d2cc43;background:#0a090ccc;color:#d8d0c9;font-size:clamp(12px,.96vw,19px);line-height:1.42}
+#arcIndex button[aria-current=true]{color:#fffbf1;border-color:#ef314d;background:linear-gradient(100deg,#7f0d24bb,#280a14de)}
+#arcIndex button[aria-current=true] small{color:#fccace}
+#arcIndex button:hover,#arcIndex button:focus-visible{border-color:#ff4662;color:white}
+#arcSummary{right:var(--gutter-walk);background:linear-gradient(100deg,#141316ed,#100f13ed);border-left-color:#ec163a;padding:clamp(16px,1.68vw,38px);max-height:70vh;scrollbar-color:#8c1f38 #17151b}
+#arcSummary .arc__season{color:#ff4b62;font-size:clamp(10px,.69vw,14px);letter-spacing:.095em;line-height:1.65}
+#arcSummary .arc__jp{font-size:clamp(27px,3.04vw,62px);margin:1.9vh 0 .6vh;line-height:1.13;color:#ede6dc;text-wrap:balance}
+#arcSummary #openArc{font:400 clamp(18px,1.35vw,28px)/1.18 var(--f-display);text-align:left;margin:0 0 2vh;color:#eee8e0}
+#arcSummary #openArc:hover{color:#ff516a}
+#arcSummary .arc__text{font-size:clamp(13px,1vw,19px);margin-bottom:1.8vh}
+#arcRows .eplist li{font-size:clamp(12px,.88vw,17px);grid-template-columns:1.8em 1fr auto;gap:.7em;line-height:1.36;padding:clamp(7px,1.3vh,18px) 0}
+#arcRows .eplist time,#arcRows .eplist b{font-size:.8em}
+#arcRows .eplist time{color:#b5afbc}
+#episodes .vault-arrow{display:none}
+.no-webgl #episodes{background:radial-gradient(ellipse at center,#282336,#090810 72%)}
+.no-webgl #episodes .vault-flat{top:50%;width:min(29vw,44vh)}
+.no-webgl #episodes .vault-flat img{border:2px solid #efe1cc;box-shadow:0 0 0 14px #1f1b29;width:100%;display:block}
+#arcSummary:has(.eplist li:nth-child(7)) .arc__jp{font-size:clamp(23px,2.23vw,45px)}
+#arcSummary:has(.eplist li:nth-child(7)) li{padding:.89vh 0}
+#arcSummary:has(.eplist li:nth-child(12)) li{padding:.7vh 0}
+@media(max-width:1190px),(max-height:725px){
+  #arcRows .eplist time{display:none}
+  #arcRows .eplist li{grid-template-columns:1.8em 1fr;padding:6px 0}
+  #episodes .hint{display:none}
+  #arcSummary .arc__text{line-height:1.4}
+}
+@media(max-width:939px),(max-height:539px){
+  #episodes::before{background:linear-gradient(#060509c7,transparent 23%,transparent 55%,#09080eeb 70%,#09080e)}
+  #episodes .episodes__head{display:contents}
+  #episodes .eyebrow{position:absolute;top:max(9.5vh,var(--top));left:var(--gutter);color:var(--paper);font-size:11px}
+  #episodes #arcsTitle{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+  #arcSummary{left:4vw;right:auto;top:66%;width:92%;padding:0;transform:none;max-width:none;border:none;background:none;text-align:center;overflow:visible}
+  #arcSummary .arc__jp,#arcSummary .arc__text,#arcRows{display:none}
+  #arcSummary .arc__season{font-size:clamp(9px,2.5vw,12px);letter-spacing:.07em}
+  #arcSummary #openArc{margin:.9vh 0 0;font-size:min(6.6vw,3.6vh);text-align:center;line-height:1.12;text-wrap:balance}
+  #arcIndex{position:absolute;inset:auto 0 12%;justify-content:center;margin:0;gap:1vw}
+  #arcIndex button{display:grid;place-items:center;width:min(11.5vw,55px);height:clamp(32px,5vh,49px);padding:0}
+  #arcIndex span{display:none}
+  #arcIndex small{letter-spacing:.06em;font-size:12px;color:#fff2de}
+  #episodes .vault-arrow{display:block;top:42.5%;width:40px}
+  #episodes .vault-arrow.prev{left:2vw}
+  #episodes .vault-arrow.next{right:2vw}
+  .no-webgl #episodes .vault-flat{top:42.5%;width:min(58vw,30vh)}
+}
+@media(max-height:539px){
+  #episodes .eyebrow{display:none}
+  #arcSummary{top:66%}
+  #arcSummary .arc__season{display:none}
+  #arcSummary #openArc{margin:0;font-size:min(4.7vh,3.6vw)}
+  #arcIndex{bottom:15%}
+  #arcIndex button{height:7.5vh}
+}
+@media(max-width:460px) and (max-height:720px){
+  #arcIndex{bottom:13%}
+  #arcSummary{top:65%}
+  #arcSummary #openArc{font-size:min(5.6vw,3.1vh)}
+}
