@@ -1,0 +1,92 @@
+/* ==========================================================================
+   YOU ARE CURSED — responsive.css
+   Layouts are re-composed, not just shrunk. Touch devices get tap/drag
+   versions of every interaction; nothing essential depends on hover.
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .lab { grid-template-columns: 1fr; grid-template-areas: 'tabs' 'stage' 'info' 'picker'; }
+  .show-file, .map-file, .box-file { grid-column: 1 / -1; }
+  .box-file { margin-top: 0; }
+  .sorcerer { flex-basis: clamp(240px, 34vw, 340px); }
+}
+
+@media (max-width: 860px) {
+  :root { --top: 64px; }
+  .menu-btn { display: block; }
+  .volume { display: none; }
+  .site-nav {
+    position: fixed; inset: 0; z-index: -1; margin: 0;
+    display: grid; place-items: center;
+    background: rgba(3, 3, 8, 0.97);
+    clip-path: circle(0 at calc(100% - 42px) 32px); transition: clip-path 0.7s var(--ease-ink);
+    visibility: hidden;
+  }
+  .menu-open .site-nav { clip-path: circle(150% at calc(100% - 42px) 32px); visibility: visible; }
+  .site-nav ul { flex-direction: column; gap: 22px; text-align: center; }
+  .site-nav a { font-family: var(--f-display); font-size: 40px; letter-spacing: 0.02em; color: #fff; align-items: center; }
+  .site-nav a [lang="ja"] { font-size: 16px; }
+  .topbar { gap: 12px; }
+  .sound-btn span[data-audio-label] { display: none; }
+
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero__copy { padding-left: 0; }
+  .hero__kanji { display: none; }
+  .hero__banner { width: min(58vw, 300px); margin-top: 10px; }
+
+  .hud { left: 12px; right: 12px; bottom: 12px; gap: 12px; justify-content: space-between; }
+  .hud-chapter { display: none; }
+  .hud-energy__label { display: none; }
+  .hud-energy__bar { width: 90px; }
+  .toast { left: 12px; right: 12px; bottom: 70px; max-width: none; }
+
+  .beat--c { left: var(--gutter); }
+  .beat--d { right: var(--gutter); }
+  .tokyo__readout { left: var(--gutter); right: auto; bottom: 80px; flex-wrap: wrap; gap: 8px 14px; }
+
+  .high__grid { gap: 16px; }
+  .seasons li { grid-template-columns: 1fr auto; }
+  .seasons li span { grid-column: 1 / -1; order: 3; color: var(--muted); }
+
+  .sorcerers__head { grid-template-columns: 1fr; }
+  .sorcerer { flex-basis: 68vw; height: min(64vh, 520px); }
+
+  .lab__canvas { height: min(62vh, 520px); }
+  .lab-tab { min-width: 0; flex: 1 1 30%; padding: 8px 10px; }
+  .lab-tab [lang="ja"] { font-size: 13px; }
+  .lab__actions { left: 8px; bottom: 8px; right: 8px; }
+  .lab-act kbd { display: none; }
+
+  .facts { grid-template-columns: 1fr 1fr; }
+  .fact-big { font-size: 44px; }
+}
+
+@media (max-width: 560px) {
+  .scene { padding-top: calc(var(--top) + 24px); padding-bottom: 80px; }
+  .hero__title { font-size: clamp(54px, 17vw, 90px); }
+  .hero__tag { letter-spacing: 0.35em; }
+  .hero__meta { gap: 10px 18px; }
+  .hero__meta div { min-width: 0; flex: 1 1 40%; }
+  .beat { font-size: clamp(30px, 10vw, 54px); }
+  .beat--c { bottom: 34vh; }
+  .anomaly-line--3 { bottom: 18vh; }
+  .gate__actions { flex-direction: column; width: 100%; }
+  .gate__actions .btn { width: 100%; }
+  .hud-fingers { margin-left: auto; }
+  .hud-freeze span:last-child { display: none; }
+  .file { clip-path: none; }
+  .domain-pick__btn { flex: 1 1 100%; }
+  .license__stats { flex-direction: column; gap: 4px; }
+}
+
+/* short landscape phones */
+@media (max-height: 520px) and (orientation: landscape) {
+  .sorcerer { height: 76vh; flex-basis: 34vw; }
+  .sorcerers__head .section-title { font-size: 34px; }
+  .sorcerers__head .hint, .sorcerers__head .eyebrow { display: none; }
+  .lab__canvas { height: 76vh; }
+}
+
+/* touch: interactions are tap/drag, so drop hover-only affordances */
+.is-touch .sorcerer__cta { opacity: 1; transform: none; }
+.is-touch .finger { opacity: 0.35; }
