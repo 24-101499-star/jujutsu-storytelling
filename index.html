@@ -28,9 +28,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  
-  
   <canvas id="world" class="world" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
@@ -41,7 +38,6 @@
     <strong class="loader-title">YOU ARE CURSED.</strong><p class="loader__label">Loading <span id="loaderPct">000</span></p>
     <div class="loader__bar" aria-hidden="true"><span id="loaderBar"></span></div>
   </div>
-
   <header class="topbar">
     <a class="brand" href="#home" aria-label="YOU ARE CURSED, back to the top">
       <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
@@ -110,3 +106,260 @@
         </div>
       </div>
     </section>
+
+    <section id="shibuya" class="scene tokyo" data-chapter="02 · 渋谷" data-audio="tokyo" aria-labelledby="tokyoTitle">
+      <div class="arrival">
+      <video class="chapter-video" muted loop playsinline preload="none" aria-hidden="true" poster="assets/images/hero/story-frame.webp"><source src="assets/video/story.mp4" type="video/mp4"></video>
+
+      <div class="story-copy"><p class="eyebrow">02 / THE STORY · 渋谷事変</p><h2 id="tokyoTitle">THE NIGHT<br>EVERYTHING<br>CHANGED.</h2><p>Yuji Itadori enters a hidden world of curses after swallowing a cursed object. Alongside the students of Jujutsu High, he must confront the forces threatening humanity. On Halloween night in Shibuya, the battle takes a devastating turn.</p><a class="btn btn--ghost" href="#sorcerers">Meet the sorcerers →</a></div>
+      <div class="tokyo__readout" aria-hidden="true">
+        <span>35.6580° N · 139.7016° E</span><span>TOKYO · 18:47</span><span class="rec">● REC</span>
+      </div>
+      <button type="button" class="finger finger--tokyo" data-finger="tokyo"><span lang="ja">指</span></button>
+      </div>
+    </section>
+    <section id="anomaly" class="scene anomaly" data-chapter="03 · 帳" data-audio="anomaly" aria-labelledby="anomalyTitle">
+      <h2 class="sr-only" id="anomalyTitle">Something is wrong</h2>
+      <p class="anomaly-line anomaly-line--1" id="anomalyLine1" aria-live="polite"><span>…DID YOU FEEL THAT?</span></p>
+      <p class="anomaly-line anomaly-line--2" id="anomalyLine2"><span lang="ja" class="anomaly-jp">帳</span><span>A Curtain is falling over Shibuya.</span></p>
+      <p class="anomaly-line anomaly-line--3" id="anomalyLine3" data-glitch-text>YOU CAN SEE THEM NOW.</p>
+    </section>
+    <section id="energy" class="scene energy" data-chapter="04 · 呪力" data-audio="energy" aria-labelledby="energyTitle">
+      <header class="energy__head">
+        <p class="eyebrow"><span lang="ja">呪力</span> · Cursed energy</p>
+        <h2 class="section-title" id="energyTitle" data-reveal="chars">It was always inside you.</h2>
+        <p class="lede" data-reveal="words">Fear, regret and shame leak out of every human being. They collect as cursed energy, and cursed energy takes the shape of curses. Sorcerers refine the very same energy into techniques.</p>
+        <p class="hint">Move your light through the dark. Click the red residuals <span lang="ja">残穢</span> to absorb them, or press and drag to gather energy, then release it inside the ring.</p>
+      </header>
+      <canvas id="energyCanvas" class="energy__field" tabindex="0" aria-label="Cursed energy field. Move the pointer to reveal residuals. Press Enter to absorb nearby energy."></canvas>
+      <p class="energy__status" id="energyStatus" aria-live="polite"></p>
+      <div class="energy__secret" id="energySecret">
+        <p lang="ja" class="energy__secret-jp">呪力</p>
+        <p>In this world it takes a curse to fight a curse. Everything you just absorbed came from someone’s fear.</p>
+        <button type="button" class="finger finger--energy" data-finger="energy"><span lang="ja">指</span></button>
+      </div>
+    </section>
+
+    <section id="jujutsu-high" class="scene high" data-chapter="05 · 高専" data-audio="high" aria-labelledby="highTitle">
+      <header class="high__head">
+        <p class="eyebrow"><span lang="ja">東京都立呪術高等専門学校</span></p>
+        <h2 class="section-title" id="highTitle" data-reveal="chars">Jujutsu High noticed you.</h2>
+        <p class="lede">Someone who can see curses cannot go back to a normal life. Climb the stairs: your file is already open.</p>
+      </header>
+
+      <div class="high__grid">
+        <article class="file show-file" aria-labelledby="showFileTitle" data-reveal="wipe">
+          <p class="file__tab">File 000 · The series</p>
+          <h3 class="file__title" id="showFileTitle"><span data-show="title">Jujutsu Kaisen</span> <span lang="ja" class="file__jp">呪術廻戦</span></h3>
+          <p class="file__text" data-show="description">Every human leaks negative emotion, and it takes shape as curses. Jujutsu sorcerers fight them.</p>
+          <dl class="facts">
+            <div><dt>Genre</dt><dd><ul class="chips" data-show="genre"><li>Dark Fantasy</li><li>Supernatural</li><li>Action</li></ul></dd></div>
+            <div><dt>Release year</dt><dd class="fact-big" data-show="year">2020</dd></div>
+            <div><dt>Seasons</dt><dd class="fact-big" data-show="seasons">3</dd></div>
+            <div><dt>Created by</dt><dd><span data-show="creator">Gege Akutami</span> · Anime by <span data-show="studio">MAPPA</span></dd></div>
+          </dl>
+          <ol class="seasons" data-show="seasonList"></ol>
+        </article>
+
+        <article class="file map-file" aria-labelledby="mapTitle" data-reveal="wipe">
+          <p class="file__tab">File 001 · Mission map</p>
+          <h3 class="file__title" id="mapTitle">Where the story happens</h3>
+          <p class="file__hint">Click a marked location on the map.</p>
+          <div class="mission-map">
+            <img id="missionMapImg" src="assets/maps/japan-mission-map.webp" width="1600" height="1000" usemap="#missionMap"
+                 alt="Map of Japan marking Sendai, Tokyo Jujutsu High, Shibuya, Shinjuku, Kyoto and Okinawa" loading="lazy" decoding="async">
+            <svg id="missionMapLayer" class="mission-map__layer" viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="none"></svg>
+            <map name="missionMap" id="missionMap"></map>
+            <button type="button" class="finger finger--map" data-finger="map"><span lang="ja">指</span></button>
+          </div>
+          <div class="dossier" id="missionDossier" tabindex="-1" aria-live="polite"></div>
+          <ul class="loc-chips" aria-label="Locations"></ul>
+        </article>
+
+        <article class="file box-file" aria-labelledby="boxTitle" data-reveal="wipe">
+          <p class="file__tab">File 002 · Storage</p>
+          <h3 class="file__title" id="boxTitle">A sealed box</h3>
+          <p class="file__text">Jujutsu High keeps cursed objects under seal. Each box holds something different.</p>
+          <button type="button" class="btn btn--seal" id="sealedBoxBtn" data-cursor="Break the seal"><span>Break the seal</span></button>
+          <div class="box-out" id="sealedBoxOut" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+<section id="episodes" class="scene episodes" data-chapter="06 · 話" data-audio="characters" aria-labelledby="arcsTitle">
+      <header class="episodes__head">
+        <p class="eyebrow"><span lang="ja">物語</span> · The arcs</p>
+        <h2 class="section-title episodes__title" id="arcsTitle">Every<br>window<br>is an arc.</h2>
+        <p class="hint">Scroll through the gallery. Select a poster to read its episodes.</p>
+        <ol class="arc-index" id="arcIndex" aria-label="Story arcs"></ol>
+      </header>
+      <button class="vault-flat" type="button" aria-label="Open poster"><img alt=""></button>
+      <button type="button" class="vault-arrow prev" aria-label="Previous arc" data-step="-1">←</button>
+      <button type="button" class="vault-arrow next" aria-label="Next arc" data-step="1">→</button>
+      <aside class="arc-panel" id="arcSummary" aria-live="polite">
+        <p class="arc__season" id="arcRange"></p>
+        <h3 class="arc__jp" id="arcKanji" lang="ja"></h3>
+        <button id="openArc" type="button" aria-haspopup="dialog" data-cursor="Open file">
+          <span id="arcName"></span> <span aria-hidden="true">↗</span>
+        </button>
+        <p class="arc__text" id="arcSynopsis"></p>
+        <div id="arcRows"></div>
+      </aside>
+      <dialog id="arcDialog" aria-labelledby="fileName">
+        <div class="vault-bar">
+          <span id="fileIndex"></span>
+          <button type="button" data-turn="-1" aria-label="Previous arc">←</button>
+          <button type="button" data-turn="1" aria-label="Next arc">→</button>
+          <button type="button" id="closeArc" autofocus>Close &nbsp; ✕</button>
+        </div>
+        <div class="vault-spread">
+          <button type="button" class="vault-print" aria-pressed="false" aria-label="Zoom poster">
+            <img alt=""><span aria-hidden="true">+</span>
+          </button>
+          <article id="arcPanel" tabindex="0" aria-live="polite"></article>
+        </div>
+      </dialog>
+    </section>  <section id="sorcerers" class="scene sorcerers" data-chapter="07 · 術師" data-audio="characters" aria-labelledby="sorcerersTitle" aria-roledescription="carousel">
+      <header class="vault-head">
+        <h2 id="sorcerersTitle"><span lang="ja">術師</span> Characters</h2>
+        <div><b id="characterNumber">01</b> / <span id="characterTotal">16</span></div>
+      </header>
+      <button class="vault-flat" type="button" id="flatCharacter" aria-label="Open character"><img alt=""></button>
+      <button type="button" class="vault-arrow prev" aria-label="Previous character" data-person-step="-1">←</button>
+      <button type="button" class="vault-arrow next" aria-label="Next character" data-person-step="1">→</button>
+      <div class="vault-caption" aria-live="polite" aria-atomic="true">
+        <p id="personLine"></p>
+        <button type="button" id="openCharacter" data-cursor="Open file">
+          <span id="personName"></span> <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <ol class="vault-index" id="personIndex" aria-label="Select a character"></ol>
+      <span class="vault-hint">Open a file &nbsp; / &nbsp; Hold space for ink</span>
+    </section>
+
+     <section id="techniques" class="scene techniques" data-chapter="08 · 術式" data-audio="techniques" aria-labelledby="techTitle">
+      <header class="techniques__head">
+        <p class="eyebrow"><span lang="ja">術式</span> · Cursed techniques</p>
+        <h2 class="section-title" id="techTitle" data-reveal="chars">Your first training.</h2>
+      </header>
+      <div class="lab" id="lab" data-mode="gojo">
+        <div class="lab__tabs" role="tablist" aria-label="Choose a sorcerer">
+          <button type="button" role="tab" class="lab-tab" data-lab-tab="gojo" aria-controls="labCanvas"><span lang="ja">無下限</span>Gojo</button>
+          <button type="button" role="tab" class="lab-tab" data-lab-tab="sukuna" aria-controls="labCanvas"><span lang="ja">御廚子</span>Sukuna</button>
+          <button type="button" role="tab" class="lab-tab" data-lab-tab="megumi" aria-controls="labCanvas"><span lang="ja">十種影法術</span>Megumi</button>
+          <button type="button" role="tab" class="lab-tab" data-lab-tab="yuji" aria-controls="labCanvas"><span lang="ja">黒閃</span>Yuji</button>
+          <button type="button" role="tab" class="lab-tab" data-lab-tab="nobara" aria-controls="labCanvas"><span lang="ja">芻霊呪法</span>Nobara</button>
+        </div>
+        <div class="lab__stage">
+          <canvas id="labCanvas" class="lab__canvas" tabindex="0" aria-label="Technique stage. Use the pointer, or the action buttons and their keys."></canvas>
+          <div class="lab__actions" id="labActions"></div>
+          <p class="lab__score" id="labScore" aria-live="polite"></p>
+        </div>
+        <aside class="lab__info" id="labInfo" aria-live="polite"></aside>
+        <div class="lab__picker" id="labPicker" hidden></div>
+      </div>
+    </section>
+
+<section class="immersive-section" id="duel"><p class="eyebrow">最強 / TWO FORCES</p><h2>THE STRONGEST.</h2><div class="duel-grid"><button class="duelist" data-duelist="gojo" aria-pressed="false"><img src="assets/images/characters/gojo.webp" loading="lazy" alt="Satoru Gojo"><span>五条 悟<strong>GOJO</strong><small>Limitless · Six Eyes · Unlimited Void</small></span></button><button class="duelist" data-duelist="sukuna" aria-pressed="false"><img src="assets/images/characters/sukuna.webp" loading="lazy" alt="Ryomen Sukuna"><span>両面 宿儺<strong>SUKUNA</strong><small>Shrine · Cleave · Dismantle</small></span></button></div></section>
+<section class="immersive-section fate" id="fate"><p class="eyebrow">呪物 / RANDOM ENCOUNTER</p><h2>TOUCH THE CURSE.</h2><button id="fateDraw" class="fate-button" aria-label="Draw a random cursed encounter"><img src="assets/images/cursor/sukuna-finger-120.png" alt="Sukuna’s finger">BREAK THE SEAL</button><div id="fateResult" aria-live="polite">Your fate is unknown.</div></section>
+
+ <section id="domain" class="scene domain" data-chapter="09 · 領域" data-audio="domain" aria-labelledby="domainHead">
+      <header class="domain__head">
+        <p class="eyebrow"><span lang="ja">領域展開</span> · Domain Expansion</p>
+        <h2 class="section-title" id="domainHead" data-reveal="chars">The peak of jujutsu.</h2>
+        <p class="lede" data-reveal="words">A sorcerer builds a barrier and fills it with their own innate technique. Inside a domain, every attack is guaranteed to hit.</p>
+      </header>
+      <div class="domain-stage" id="domainStage">
+        <div class="domain-pick" role="group" aria-label="Choose a domain">
+          <button type="button" class="domain-pick__btn" data-domain-pick="void" aria-pressed="true"><span lang="ja">無量空処</span>Unlimited Void</button>
+          <button type="button" class="domain-pick__btn" data-domain-pick="shrine" aria-pressed="false"><span lang="ja">伏魔御廚子</span>Malevolent Shrine</button>
+        </div>
+        <p class="domain-choice" id="domainChoiceText"></p>
+        <canvas id="domainCanvas" class="domain-canvas" aria-label="Unstable cursed energy core"></canvas>
+        <p class="domain-how" id="domainHow"></p>
+        <p class="domain-msg" id="domainMsg" aria-live="polite"></p>
+        <button type="button" class="btn btn--ghost domain-kbd" id="domainExpandBtn">Activate Domain Expansion</button>
+        <div class="domain-reveal" aria-live="polite">
+          <img id="domainPortrait" class="domain-portrait" alt="" width="300" height="350">
+          <p class="domain-reveal__sub" id="domainSub"></p>
+          <p class="domain-reveal__title" id="domainTitle"></p>
+          <p class="domain-reveal__jp" id="domainTitleJp" lang="ja"></p>
+          <p class="domain-reveal__text" id="domainText"></p>
+          <button type="button" class="btn btn--ghost" data-close-domain>Close the domain</button>
+        </div>
+      </div>
+      <div class="domain-descent" id="domainDescent" aria-hidden="true"></div>
+    </section>
+
+
+     <section id="finale" class="scene finale" data-chapter="10 · 糸" data-audio="finale" aria-labelledby="finalTitle">
+      <video class="chapter-video" muted loop playsinline preload="none" aria-hidden="true" poster="assets/images/hero/finale-frame.webp"><source src="assets/video/finale.mp4" type="video/mp4"></video>
+
+      <h2 class="sr-only" id="finalTitle">The final reveal</h2>
+      <p class="final-line final-line--a">YOU ARE NOT THE VIEWER ANYMORE.</p>
+      <p class="finale__thread">Look back: one thread, all the way from Shibuya.</p>
+      <p class="final-line final-line--b" data-glitch-text>YOU ARE THE NEXT TARGET.</p>
+      <div class="license" aria-label="Your sorcerer file">
+        <p class="license__tab">Sorcerer file · <span lang="ja">呪術師登録</span></p>
+        <p class="license__grade"><span data-final-grade-jp lang="ja">一般人</span><b data-final-grade>Non-sorcerer</b></p>
+        <ul class="license__stats">
+          <li><span>Cursed energy</span><b data-energy-value>0</b></li>
+          <li><span>Fingers sealed</span><b data-finger-count>0/6</b></li>
+        </ul>
+      </div>
+      <div class="finale__actions">
+        <button type="button" class="btn btn--primary" data-replay data-magnetic><span>Replay from the start</span></button>
+        <a class="btn btn--ghost" href="#sorcerers">Meet the sorcerers again</a>
+      </div>
+      <p class="finale__whisper">The world doesn’t stop. It stops for you.</p>
+      <button type="button" class="finger finger--finale" data-finger="finale"><span lang="ja">指</span></button>
+    </section>
+
+     <section id="merch" class="scene merch" data-chapter="11 · 呪物" data-audio="finale" aria-labelledby="merchTitle">
+      <div class="merch__topline"><span>CURSED OBJECTS / 01—09</span><span>JUJUTSU KAISEN · COLLECTION</span></div>
+      <header class="merch__head">
+        <p class="eyebrow"><span lang="ja">呪物</span> · Collectibles from the world</p>
+        <h2 class="merch__title" id="merchTitle">TAKE A PIECE<br><em>OF THE CURSE.</em></h2>
+        <p class="merch__intro">Figures, keepsakes and pieces of the Jujutsu world. A curated collection of official and fan-favourite goods.</p>
+      </header>
+      <div class="merch__toolbar"><span><b id="merchCount">09</b> OBJECTS RECOVERED</span><span>SELECT AN OBJECT TO INSPECT</span></div>
+      <div class="merch__grid" id="merchGrid" aria-live="polite"></div>
+      <p class="merch__note">A fan-made showcase. Product imagery belongs to its respective rights holders and stores. Availability and prices may change.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><b>YOU ARE CURSED</b> · a personal, non-commercial fan project.</p>
+    <p>Jujutsu Kaisen ©芥見下々/集英社・呪術廻戦製作委員会. Official artwork shown here was supplied by the site owner for personal use and is not redistributed. Character facts summarised from the series.</p>
+  </footer>
+  <div class="page-veil" id="pageVeil" aria-hidden="true">
+    <span class="page-veil__glyph" lang="ja" data-veil-glyph></span>
+    <span class="page-veil__name" data-veil-name></span>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/vendor/howler.core.min.js" defer></script>
+  <script src="js/vendor/split-type.min.js" defer></script>
+  <script src="js/vendor/three.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/art-manifest.js" defer></script>
+  <script src="js/map-data.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/performance.js" defer></script>
+  <script src="js/audio-manifest.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/world.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/techniques.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/scenes.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/archive.js" defer></script>
+    <script src="js/immersive.js" defer></script>
+    <script src="js/cinema.js" defer></script>
+    <script src="js/entrance.js" defer></script>
+</body>
+</html>
